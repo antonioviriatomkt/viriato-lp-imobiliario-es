@@ -6,9 +6,6 @@
      for visitors who ask for reduced motion. Swipe changes them on phones.
      Only the image on show and the next one are downloaded (phones on mobile
      data), in the size the screen needs (srcset in images/tiers/).
-   - On phones the services start closed, so the list reads at a glance.
-   - Services accordion: <details name="…"> already keeps one open per tier
-     in current browsers; this closes the others where `name` isn't supported.
    - "Pedir proposta …" preselects the pack in the contact form. */
 (function () {
   var DELAY = 5000;
@@ -71,18 +68,6 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? i + 1 : i - 1); run(); }
       x0 = null;
     }, { passive: true });
-  });
-
-  var phone = window.matchMedia && matchMedia('(max-width: 799px)').matches;
-  document.querySelectorAll('.tier-services').forEach(function (list) {
-    var items = list.querySelectorAll('details');
-    if (phone) items.forEach(function (d) { d.open = false; });
-    items.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (!d.open) return;
-        items.forEach(function (o) { if (o !== d) o.open = false; });
-      });
-    });
   });
 
   var select = document.getElementById('services');
