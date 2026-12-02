@@ -90,7 +90,8 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
 }
 
-/* services: a plain list (no descriptions, so nothing opens) */
+/* services: plain rows; the ones with a description open like a dropdown
+   (li.has-more > details) */
 .tier-services {
   display: flex;
   flex-direction: column;
@@ -112,6 +113,59 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
   color: #fff;
 }
 .tier-services .ico { flex: none; color: rgba(255, 255, 255, .55); }
+.tier-services li.has-more { display: block; padding: 0; transition: background-color .25s ease; }
+.tier-services li.has-more:has(details[open]) { background: rgba(10, 17, 30, .85); }
+.tier-services details { interpolate-size: allow-keywords; }
+.tier-services summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tier-services summary::-webkit-details-marker { display: none; }
+.tier-services summary:focus-visible { outline: 2px solid #a2e5eb; outline-offset: 2px; border-radius: 16px; }
+.tier-services summary > span { flex: 1; }
+.tier-services .tog {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: .35;
+  transition: opacity .2s ease;
+}
+.tier-services .tog::before,
+.tier-services .tog::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6.5px;
+  width: 14px;
+  height: 1px;
+  background: #fff;
+}
+.tier-services .tog::after { transform: rotate(90deg); transition: transform .3s ease; }
+.tier-services details[open] .tog::after { transform: rotate(0); }
+@media (hover: hover) {
+  .tier-services summary:hover .tog { opacity: .8; }
+}
+.tier-services details p {
+  margin: 0;
+  padding: 0 22px 22px 60px;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, .7);
+}
+/* open/close animation where the browser supports it */
+.tier-services details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size .35s ease, content-visibility .35s allow-discrete;
+}
+.tier-services details[open]::details-content { block-size: auto; }
 .tier-cta-label { display: flex; align-items: center; gap: 16px; }
 .tier-cta .orb {
   width: 22px;
@@ -236,13 +290,17 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
   .tier-services .ico { width: 20px; height: 20px; }
   .tier-cta-label { gap: 12px; }
   .tier-services li { min-height: 56px; padding: 14px 16px; gap: 12px; font-size: 17px; box-sizing: border-box; }
+  .tier-services li.has-more { padding: 0; }
+  .tier-services summary { min-height: 56px; padding: 14px 16px; gap: 12px; box-sizing: border-box; }
+  .tier-services details p { padding: 0 16px 16px 48px; font-size: 15px; }
   .tier-cta { min-height: 56px; margin-top: 8px; padding: 14px 16px; font-size: 17px; box-sizing: border-box; }
   .tier-slides figcaption { left: 16px; right: 16px; bottom: 14px; }
   .tier-proj, .tier-proj small { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tier-cta .orb, .tier-proj .dot { animation: none; }
-  .tier-slides figure, .tier-slides figure img { transition: none; }
+  .tier-slides figure, .tier-slides figure img,
+  .tier-services details::details-content { transition: none; }
 }
 
 /* Projetos Selecionados — on mobile the "Ver projeto" button covers the
