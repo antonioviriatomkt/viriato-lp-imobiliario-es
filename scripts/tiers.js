@@ -71,17 +71,56 @@
     }, { passive: true });
   });
 
-  // services dropdowns: <details name="…"> keeps one open per tier in current
-  // browsers; this closes the others where `name` isn't supported. On phones
-  // they all start closed, so the list reads at a glance.
+  // services dropdowns: one open per tier; opening and closing slide (the
+  // height) with the text fading in. Done here rather than in CSS so it moves
+  // in every browser (Safari has no ::details-content). On phones they all
+  // start closed, so the list reads at a glance.
   var phone = window.matchMedia && matchMedia('(max-width: 799px)').matches;
+  var EASE = 'cubic-bezier(.22, .61, .36, 1)';
+
+  function setOpen(d, open, animate) {
+    var li = d.parentElement;
+    var summary = d.querySelector('summary');
+    var text = d.querySelector('p');
+    if (d._open === open) return;
+    d._open = open;
+    li.classList.toggle('is-open', open);
+    var from = d.getBoundingClientRect().height; // mid-animation too: no jump
+    if (d._anim) d._anim.cancel();
+    if (!animate || still || !d.animate) { d.open = open; return; }
+
+    d.open = true; // the text must be laid out to measure / animate it
+    var to = open ? d.offsetHeight : summary.offsetHeight;
+    d.style.overflow = 'hidden';
+    var anim = d._anim = d.animate({ height: [from + 'px', to + 'px'] },
+      { duration: open ? 420 : 320, easing: EASE });
+    if (text) {
+      text.animate(open
+        ? [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }]
+        : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px)' }],
+        { duration: open ? 360 : 200, delay: open ? 80 : 0, easing: EASE, fill: 'both' })
+        .onfinish = function () { this.cancel(); };
+    }
+    function done() {
+      if (d._anim !== anim) return;
+      d._anim = null;
+      d.style.overflow = '';
+      d.open = d._open;
+    }
+    anim.onfinish = done;
+    anim.oncancel = function () { if (d._anim === anim) d._anim = null; d.style.overflow = ''; };
+  }
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
-    var items = list.querySelectorAll('details');
-    if (phone) items.forEach(function (d) { d.open = false; });
+    var items = Array.prototype.slice.call(list.querySelectorAll('details'));
     items.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (!d.open) return;
-        items.forEach(function (o) { if (o !== d) o.open = false; });
+      d._open = d.open;
+      if (phone) setOpen(d, false, false);
+      d.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault(); // the native toggle has no motion
+        var open = !d._open;
+        if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
+        setOpen(d, open, true);
       });
     });
   });
