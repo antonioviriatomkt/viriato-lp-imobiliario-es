@@ -299,14 +299,6 @@ section.tabs.new.tiers { pointer-events: auto; }
   .tier-services li.has-more, .tier-services .tog::after { transition: none; }
 }
 
-/* Projetos Selecionados — on mobile the "Ver projeto" button covers the
-   project name, so it is hidden there (desktop keeps it). */
-@media (max-width: 799px) {
-  section.hero.new section.slides section header div.caption > a {
-    display: none;
-  }
-}
-
 /* Projetos Selecionados — phones change project by dragging with the finger
    (scripts/projetos.js), so the arrows below the cards are hidden there.
    pan-y: vertical moves still scroll the page; sideways ones drag the cards. */
