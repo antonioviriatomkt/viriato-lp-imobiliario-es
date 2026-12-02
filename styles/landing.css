@@ -30,6 +30,9 @@
    proposal request as the last row (scripts/tiers.js). */
 /* same width and 20px side margins as Projetos Selecionados, at every size */
 section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
+/* mainnew.css turns pointer events off on every section.tabs (the old tabs
+   component): without this nothing in the tiers can be clicked or tapped */
+section.tabs.new.tiers { pointer-events: auto; }
 .tiers-list {
   display: flex;
   flex-direction: column;
@@ -114,8 +117,7 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
 }
 .tier-services .ico { flex: none; color: rgba(255, 255, 255, .55); }
 .tier-services li.has-more { display: block; padding: 0; transition: background-color .25s ease; }
-.tier-services li.has-more:has(details[open]) { background: rgba(10, 17, 30, .85); }
-.tier-services details { interpolate-size: allow-keywords; }
+.tier-services li.has-more.is-open { background: rgba(10, 17, 30, .85); }
 .tier-services summary {
   display: flex;
   align-items: center;
@@ -147,7 +149,7 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
   background: #fff;
 }
 .tier-services .tog::after { transform: rotate(90deg); transition: transform .3s ease; }
-.tier-services details[open] .tog::after { transform: rotate(0); }
+.tier-services li.is-open .tog::after { transform: rotate(0); }
 @media (hover: hover) {
   .tier-services summary:hover .tog { opacity: .8; }
 }
@@ -159,13 +161,7 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
   font-weight: 300;
   color: rgba(255, 255, 255, .7);
 }
-/* open/close animation where the browser supports it */
-.tier-services details::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition: block-size .35s ease, content-visibility .35s allow-discrete;
-}
-.tier-services details[open]::details-content { block-size: auto; }
+/* open/close motion: scripts/tiers.js animates the height and fades the text */
 .tier-cta-label { display: flex; align-items: center; gap: 16px; }
 .tier-cta .orb {
   width: 22px;
@@ -300,7 +296,7 @@ section.tabs.new.tiers { max-width: none; width: 100%; padding: 0 20px; }
 @media (prefers-reduced-motion: reduce) {
   .tier-cta .orb, .tier-proj .dot { animation: none; }
   .tier-slides figure, .tier-slides figure img,
-  .tier-services details::details-content { transition: none; }
+  .tier-services li.has-more, .tier-services .tog::after { transition: none; }
 }
 
 /* Projetos Selecionados — on mobile the "Ver projeto" button covers the
