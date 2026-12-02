@@ -30,7 +30,7 @@ Os caminhos são os mesmos do site em produção:
 | `scripts/tiers.js` | Thinking 360°: imagens de cada pack que mudam sozinhas (5 s, param com o rato por cima; deslizar no telemóvel) e "Pedir proposta …" (alguns serviços abrem com uma descrição, um de cada vez; no telemóvel começam fechados; sem links), que pré-seleciona o pack no formulário. Só descarrega a imagem visível e a seguinte. Layout dos serviços da homepage do viriato.com.pt (V-SHOW®), imagem e texto alternados; as imagens são provisórias |
 | `scripts/projetos.js` | Projetos Selecionados: arrastar com o dedo para mudar de projeto (telemóvel e tablet). Usa o slider do `main.js` (`hero.nav`), por isso o autoplay e a barra de progresso continuam iguais. No telemóvel as setas estão escondidas |
 | `images/tiers/` | Versões das imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`): o telemóvel recebe ~1080 px em vez de 2400 px. Ao trocar uma imagem, gerar as mesmas larguras |
-| `scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas de imagens vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`, ex. `#vh-1`); as imagens carregam de lá, uma de cada vez. Evergreen Village e Evergreen Pure não têm galeria |
+| `scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas de imagens vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`, ex. `#vh-1`); as imagens carregam de lá, uma de cada vez. Evergreen Village vem da galeria da UP Investments (`viriato.com.pt/up/#egv-1`), em cópias leves em `images/galerias/egv/`; Evergreen Pure ainda não tem galeria |
 
 ## O que difere da produção
 
