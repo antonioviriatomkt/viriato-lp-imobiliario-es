@@ -4,8 +4,10 @@
    The images live in the Marketing Suite gallery (viriato.com.pt/aw/,
    e.g. #vh-1 for Villa Heaven); they are loaded from there one at a time,
    plus the neighbours, never the whole gallery. Slides get the gallery via
-   data-gallery="vh" etc. Evergreen Pure has no Marketing Suite gallery:
-   its cover plus the two interiors from viriato.com.pt/media/. */
+   data-gallery="vh" etc. Evergreen Village comes from the UP Investments
+   gallery (viriato.com.pt/up/#egv-1), as web-sized copies in
+   images/galerias/egv/ (the originals are 1-5MB each). Evergreen Pure has no
+   gallery yet: its cover plus the two interiors from viriato.com.pt/media/. */
 (function () {
   var GALLERIES = {
     "vh": {
@@ -72,6 +74,30 @@
         "https://viriato.com.pt/aw/images/natv/natv13.webp",
         "https://viriato.com.pt/aw/images/natv/natv14.webp",
         "https://viriato.com.pt/aw/images/natv/natv15.webp"
+      ]
+    },
+    "egv": {
+      "title": "Evergreen Village",
+      "images": [
+        "/images/galerias/egv/egv1.webp",
+        "/images/galerias/egv/egv2.webp",
+        "/images/galerias/egv/egv3.webp",
+        "/images/galerias/egv/egv4.webp",
+        "/images/galerias/egv/egv5.webp",
+        "/images/galerias/egv/egv6.webp",
+        "/images/galerias/egv/egv7.webp",
+        "/images/galerias/egv/egv8.webp",
+        "/images/galerias/egv/egv9.webp",
+        "/images/galerias/egv/egv10.webp",
+        "/images/galerias/egv/egv11.webp",
+        "/images/galerias/egv/egv12.webp",
+        "/images/galerias/egv/egv13.webp",
+        "/images/galerias/egv/egv14.webp",
+        "/images/galerias/egv/egv15.webp",
+        "/images/galerias/egv/egv16.webp",
+        "/images/galerias/egv/egv17.webp",
+        "/images/galerias/egv/egv18.webp",
+        "/images/galerias/egv/egv19.webp"
       ]
     },
     "ep": {
