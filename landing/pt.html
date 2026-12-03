@@ -492,23 +492,23 @@
             <input id="action" name="action" type="hidden" value="landing" />
             <input id="contacto-recaptcha" type="hidden" name="g-recaptcha-response" value="" />
             <div class="input half">
-                <label for="name">Nome</label>
-                <input id="name" name="name" type="text" required />
+                <label for="name">Nome <span class="req" aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required />
             </div>
             <div class="input half">
-                <label for="company">Empresa</label>
-                <input id="company" name="company" type="text" required />
+                <label for="company">Empresa <span class="req" aria-hidden="true">*</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" required />
             </div>
             <div class="input half">
-                <label for="email">Email profissional</label>
-                <input id="email" name="email" type="email" required />
+                <label for="email">Email profissional <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
             </div>
             <div class="input half">
                 <label for="tel">Telefone / WhatsApp</label>
-                <input id="tel" name="tel" type="text" placeholder="+351"/>
+                <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+351"/>
             </div>
             <div class="input half">
-                <label for="services">De que serviço precisa?</label>
+                <label for="services">De que serviço precisa? <span class="req" aria-hidden="true">*</span></label>
                 <select id="services" name="services" required>
                     <option selected disabled value="">Selecione uma opção...</option>
                     <option value="Launch">Launch</option>
@@ -530,13 +530,13 @@
             </div>
             <div class="input">
                 <label for="project">Projeto e localização</label>
-                <input id="project" name="project" type="text" placeholder="Nome do projeto, cidade ou país" />
+                <input id="project" name="project" type="text" placeholder="Nome, cidade ou país" />
             </div>
             <div class="input">
                 <label for="msg">Fale-nos sobre o projeto</label>
-                <textarea id="msg" name="msg" placeholder="Conte-nos o que pretende alcançar, em que fase está o projeto e qualquer informação que nos ajude a compreendê-lo."></textarea>
+                <textarea id="msg" name="msg" placeholder="Conte-nos o que pretende alcançar, em que fase está o projeto e qualquer informação que nos ajude a compreendê-&#8288;lo."></textarea>
             </div>
-            <label id="gdprlabel" for="gdpr"><input id="gdpr" name="gdpr" type="checkbox" required/>Li e aceito a <a target="_blank" href="https://viriato.com.pt/pt/politica-de-privacidade">Política de Privacidade</a>.</label>
+            <label id="gdprlabel" for="gdpr"><input id="gdpr" name="gdpr" type="checkbox" required/>Li e aceito a <a target="_blank" href="https://viriato.com.pt/pt/politica-de-privacidade">Política de Privacidade</a>.<span class="req" aria-hidden="true">&nbsp;*</span></label>
             <input type="submit" value="Enviar projeto" />
             <p class="recaptcha">This site is protected by reCAPTCHA and the Google <a target="_blank" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" href="https://policies.google.com/terms">Terms of Service</a> apply.</p>
         </form>

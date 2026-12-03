@@ -42,6 +42,11 @@ Os caminhos são os mesmos do site em produção:
   e o **formulário** (`action="https://viriato.com.pt/pt/email"`).
 - **Duas imagens** (Clux Comporta, Natura Village) vinham de deployments antigos
   do protótipo em `*.vercel.app`; agora estão em `media/projetos/`.
+- **Banner de cookies (`cookies/pt.html`):** as categorias opcionais começam
+  desmarcadas (caixas pré-marcadas não contam como consentimento no RGPD),
+  "Aceitar" passou a "Aceitar seleção" e o texto está em português de Portugal.
+  No telemóvel (`styles/landing.css`) o banner mostra só Rejeitar / Aceitar
+  todos / Definições de Cookies.
 - **`noindex`** em cabeçalho (`vercel.json`), para esta cópia não competir com
   viriato.com.pt no Google.
 

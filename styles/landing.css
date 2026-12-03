@@ -323,13 +323,6 @@ section.hero.new section.slides { touch-action: pan-y; }
     min-height: 0;
     height: 560px;
   }
-  /* WhatsApp + Entre em contacto on one row */
-  header.hero ul.actions { gap: 8px; }
-  header.hero ul.actions li a { padding-left: 16px !important; padding-right: 16px !important; }
-}
-@media (max-width: 359px) {
-  /* buttons stack on the narrowest phones; give them room */
-  header.hero section.slides { height: 640px; }
 }
 
 /* Projetos Selecionados — gallery popup (scripts/galeria.js) */
@@ -526,4 +519,60 @@ section.vshow-tour .vshow-hint .touch { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #nav { transition: none; }
+}
+
+/* ---- Phones: cookie banner, contact form, footer ---- */
+
+/* required fields in the contact form */
+section.contacto .req { color: #6b5bd2; }
+
+/* "Abrir em ecrã inteiro": 44px tall, big enough to tap */
+section.vshow-tour .vshow-open { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+
+@media (max-width: 799px) {
+  /* Cookie banner: with the category checkboxes and four buttons it
+     covered most of the first screen. On phones it shows the text,
+     Rejeitar / Aceitar todos side by side and Definições de Cookies below;
+     the categories stay in "Definições de Cookies". */
+  section.cookies:not(.settings) > .form,
+  section.cookies:not(.settings) button.accept { display: none; }
+  section.cookies:not(.settings) > .footer {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 0;
+  }
+  section.cookies:not(.settings) > div.footer > button[class] {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    justify-content: center;
+    margin: 0;
+    min-height: 48px;
+  }
+  section.cookies:not(.settings) > div.footer > button.declineall[class] { order: 1; }
+  section.cookies:not(.settings) > div.footer > button.acceptall[class] { order: 2; }
+  section.cookies:not(.settings) > div.footer > button.customize[class] { order: 3; flex-basis: 100%; }
+
+  /* Contact: email / WhatsApp links and the privacy checkbox row are 44px
+     tall (they were 20–24px) */
+  section.contacto .contacts a,
+  #footer .local a { display: inline-block; padding: 10px 0; }
+  #gdprlabel { padding: 12px 0; min-height: 44px; box-sizing: border-box; align-items: center; }
+
+  /* Footer: 80px side padding left a 190px column (awkward line breaks,
+     LinkedIn alone on a second row) */
+  #footer div.logo,
+  #footer div.local { padding: 56px 24px; }
+  #footer [itemprop="postalCode"] { white-space: nowrap; }
+  #footer ul.redes { gap: 16px; justify-content: center; }
+  /* "Definições de Cookies" button left at the bottom after choosing */
+  button.cookies:not(.inline)[title] { min-height: 44px; }
+  #footer ul.redes li a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
