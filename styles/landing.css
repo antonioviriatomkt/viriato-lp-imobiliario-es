@@ -566,6 +566,8 @@ section.vshow-tour .vshow-open { display: inline-flex; align-items: center; min-
   #footer div.local { padding: 56px 24px; }
   #footer [itemprop="postalCode"] { white-space: nowrap; }
   #footer ul.redes { gap: 16px; justify-content: center; }
+  /* "Definições de Cookies" button left at the bottom after choosing */
+  button.cookies:not(.inline)[title] { min-height: 44px; }
   #footer ul.redes li a {
     display: inline-flex;
     align-items: center;
