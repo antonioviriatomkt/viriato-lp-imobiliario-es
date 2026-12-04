@@ -17,40 +17,7 @@
 <?php endif; ?>
 <script src="<?= asset('scripts/forms.js') ?>" nonce="<?= NONCE ?>"></script>
 
-<script type="application/ld+json" nonce="<?= NONCE ?>">
-    { "@context" : "http://schema.org",
-      "@type" : "Organization",
-      "name" : "powered by VIRIATO",
-      "url" : "https://viriato.com.pt/",
-      "logo": "https://viriato.com.pt/images/android-icon-192x192.png",
-      "contactPoint" : [
-      { "@type" : "ContactPoint",
-        "contactType" : "customer service",
-        "contactOption" : ["HearingImpairedSupported"] ,
-        "areaServed" : "PT"
-      }  ]
-    }
-</script>
-
-<script type="application/ld+json" nonce="<?= NONCE ?>">
-    {  "@context" : "http://schema.org",
-       "@type" : "WebSite",
-       "name" : "powered by VIRIATO",
-       "alternateName" : "powered by VIRIATO",
-       "url" : "https://viriato.com.pt/"
-    }
-</script>
-
-<script type="application/ld+json" nonce="<?= NONCE ?>">
-    {
-      "@context": "http://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@id": "https://viriato.com.pt/", "name": "powered by VIRIATO" } },
-        { "@type": "ListItem", "position": 2, "item": { "@id": "<?= SITE_URL ?>", "name": "Imobiliário" } }
-      ]
-    }
-</script>
+<?php require __DIR__ . '/schema.php'; ?>
 
 </body>
 

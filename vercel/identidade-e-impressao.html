@@ -540,23 +540,20 @@
         </picture>
 
             </div>
-    <div class="local" itemscope="" itemtype="http://schema.org/LocalBusiness">
-        <span class="hidden" itemprop="name">Viriato & Viriato S.A.</span>
-        <span class="hidden" itemprop="priceRange">0€ - 0€</span>
-        <img class="hidden" itemprop="image" alt="Viriato" src="assets/images/apple-icon-precomposed.png">
+    <div class="local">
         <ul>
             <li>
-                <p itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress">
-                    <span itemprop="name" class="title">Viriato & Viriato S.A.</span><br> <span itemprop="streetAddress">Z.I. de Barrô - Biscato, Aptd. 63</span>
-                    <span itemprop="postalCode">3754-001 </span><br> <span itemprop="addressLocality">Barrô - Águeda, Portugal</span> <span class="hidden" itemprop="addressCountry">PT</span>
+                <p>
+                    <span class="title">Viriato & Viriato S.A.</span><br> <span>Z.I. de Barrô - Biscato, Aptd. 63</span>
+                    <span>3754-001 </span><br> <span>Barrô - Águeda, Portugal</span> <span class="hidden">PT</span>
                 </p>
             </li>
             <li>
-                <a class="clean gtel" data-origem="rodape" href="tel:+351 234 640 399"><span itemprop="telephone">+351 234 640 399</span> *</a>
+                <a class="clean gtel" data-origem="rodape" href="tel:+351 234 640 399"><span>+351 234 640 399</span> *</a>
             </li>
             <li>
                 <a class="clean gemail" data-origem="rodape" href="mailto:hello@viriato.com.pt">
-                    <span class="notranslate" itemprop="email">hello@viriato.com.pt</span>
+                    <span class="notranslate">hello@viriato.com.pt</span>
                 </a>
             </li>
             <li>
@@ -568,12 +565,6 @@
                 </p>
             </li>
         </ul>
-        <span class="hidden" itemprop="geo" itemscope="" itemtype="http://schema.org/GeoCoordinates">
-            <meta itemprop="latitude" content="40.536833">
-            <meta itemprop="longitude" content=" -8.460117">
-            <span class="hidden lat">40.536833</span>
-            <span class="hidden lng"> -8.460117</span>
-        </span>
     </div>
 </section></main><style nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07">.grecaptcha-badge{ visibility: hidden !important; }</style>
 <script src="assets/scripts/jquery-3.6.4.min.js?v=641dd143" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
@@ -589,38 +580,162 @@
 <script src="assets/scripts/forms.js?v=e0da7155" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
 
 <script type="application/ld+json" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07">
-    { "@context" : "http://schema.org",
-      "@type" : "Organization",
-      "name" : "powered by VIRIATO",
-      "url" : "https://viriato.com.pt/",
-      "logo": "https://viriato.com.pt/images/android-icon-192x192.png",
-      "contactPoint" : [
-      { "@type" : "ContactPoint",
-        "contactType" : "customer service",
-        "contactOption" : ["HearingImpairedSupported"] ,
-        "areaServed" : "PT"
-      }  ]
-    }
-</script>
-
-<script type="application/ld+json" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07">
-    {  "@context" : "http://schema.org",
-       "@type" : "WebSite",
-       "name" : "powered by VIRIATO",
-       "alternateName" : "powered by VIRIATO",
-       "url" : "https://viriato.com.pt/"
-    }
-</script>
-
-<script type="application/ld+json" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07">
-    {
-      "@context": "http://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@id": "https://viriato.com.pt/", "name": "powered by VIRIATO" } },
-        { "@type": "ListItem", "position": 2, "item": { "@id": "https://viriato.com.pt/imobiliario/", "name": "Imobiliário" } }
-      ]
-    }
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": [
+                "Organization",
+                "ProfessionalService"
+            ],
+            "@id": "https://viriato.com.pt/#organization",
+            "name": "Viriato & Viriato",
+            "legalName": "Viriato & Viriato S.A.",
+            "alternateName": [
+                "Viriato",
+                "powered by VIRIATO"
+            ],
+            "url": "https://viriato.com.pt/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://viriato.com.pt/images/android-icon-192x192.png",
+                "width": 192,
+                "height": 192
+            },
+            "image": "https://viriato.com.pt/media/powered-by-VIRIATO.jpg",
+            "slogan": "Iconic. And sold.",
+            "description": "Agência de marketing imobiliário para novos empreendimentos. Uma só equipa define a estratégia da marca e de cada projeto e produz tudo o que é preciso para o promover e vender: identidade, renders 3D (CGI), visitas virtuais V-SHOW®, websites de vendas, vídeo e marketing de lançamento e pós-lançamento.",
+            "email": "hello@viriato.com.pt",
+            "telephone": "+351 234 640 399",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Z.I. de Barrô - Biscato, Aptd. 63",
+                "postalCode": "3754-001",
+                "addressLocality": "Barrô, Águeda",
+                "addressRegion": "Aveiro",
+                "addressCountry": "PT"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 40.536833,
+                "longitude": -8.460117
+            },
+            "areaServed": {
+                "@type": "Country",
+                "name": "Portugal"
+            },
+            "knowsAbout": [
+                "Marketing imobiliário",
+                "Lançamento de empreendimentos imobiliários",
+                "Branding e identidade de marca imobiliária",
+                "Renders 3D e CGI arquitetónico",
+                "Visitas virtuais 360°",
+                "Websites e landing pages de vendas imobiliárias",
+                "Vídeo e filme imobiliário",
+                "Brochuras e materiais de venda imobiliários",
+                "Campanhas de publicidade imobiliária"
+            ],
+            "sameAs": [
+                "https://www.instagram.com/viriatoeviriato/",
+                "https://www.facebook.com/viriatoeviriato/",
+                "https://www.youtube.com/channel/UCH5G0RJTgG5tnzRQPfaAtCg",
+                "https://www.linkedin.com/company/viriatoeviriato"
+            ],
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "contactType": "sales",
+                    "telephone": "+351 234 640 399",
+                    "email": "hello@viriato.com.pt",
+                    "areaServed": "PT",
+                    "availableLanguage": [
+                        "pt"
+                    ],
+                    "contactOption": [
+                        "HearingImpairedSupported"
+                    ]
+                }
+            ],
+            "employee": [
+                {
+                    "@type": "Person",
+                    "name": "José Viriato",
+                    "jobTitle": "CEO",
+                    "worksFor": {
+                        "@id": "https://viriato.com.pt/#organization"
+                    }
+                },
+                {
+                    "@type": "Person",
+                    "name": "António Dias",
+                    "jobTitle": "Digital Marketing Strategist",
+                    "worksFor": {
+                        "@id": "https://viriato.com.pt/#organization"
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://viriato.com.pt/#website",
+            "url": "https://viriato.com.pt/",
+            "name": "Viriato",
+            "alternateName": "powered by VIRIATO",
+            "publisher": {
+                "@id": "https://viriato.com.pt/#organization"
+            },
+            "inLanguage": "pt-PT"
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://viriato.com.pt/imobiliario/identidade-e-impressao#webpage",
+            "url": "https://viriato.com.pt/imobiliario/identidade-e-impressao",
+            "name": "Marketing imobiliário para novos empreendimentos | Viriato",
+            "description": "Renders 3D, identidade, visitas virtuais, websites, vídeo e marketing para apresentar, lançar e vender projetos imobiliários. Fale-nos do seu projeto.",
+            "inLanguage": "pt-PT",
+            "isPartOf": {
+                "@id": "https://viriato.com.pt/#website"
+            },
+            "about": {
+                "@id": "https://viriato.com.pt/#organization"
+            },
+            "publisher": {
+                "@id": "https://viriato.com.pt/#organization"
+            },
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": "https://viriato.com.pt/media/powered-by-VIRIATO.jpg"
+            },
+            "breadcrumb": {
+                "@id": "https://viriato.com.pt/imobiliario/identidade-e-impressao#breadcrumb"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://viriato.com.pt/imobiliario/identidade-e-impressao#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Viriato",
+                    "item": "https://viriato.com.pt/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Marketing imobiliário",
+                    "item": "https://viriato.com.pt/imobiliario/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Identidade e impressão",
+                    "item": "https://viriato.com.pt/imobiliario/identidade-e-impressao"
+                }
+            ]
+        }
+    ]
+}
 </script>
 
 </body>

@@ -284,6 +284,7 @@ require __DIR__ . '/inc/nav.php';
     </section>
 
 <?php require __DIR__ . '/inc/contacto.php'; ?>
+<?php require __DIR__ . '/inc/faq.php'; ?>
 
 <?php require __DIR__ . '/inc/footer.php'; ?>
 <?php require __DIR__ . '/inc/scripts.php'; ?>

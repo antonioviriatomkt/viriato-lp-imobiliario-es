@@ -25,8 +25,10 @@ imobiliario/          ← a pasta que vai por FTP para /imobiliario no servidor
     head.php          <head> (meta, canonical, CSS)
     nav.php           barra de navegação
     contacto.php      formulário de contacto
+    faq.php           perguntas frequentes (texto em FAQS, config.php)
     footer.php        rodapé
-    scripts.php       scripts do fim da página e dados estruturados
+    scripts.php       scripts do fim da página
+    schema.php        dados estruturados (JSON-LD)
   assets/             styles/, scripts/, images/, video/, media/, fonts/, cookies-pt.html
 vercel/               HTML estático gerado a partir do PHP, só para a Vercel
 tools/
@@ -79,6 +81,15 @@ php tools/build-vercel.php
 `vercel.json` serve `vercel/*.html` em `/imobiliario/...` e os ficheiros de
 `imobiliario/assets/` diretamente. `/` e `/landing/pt/...` redirecionam para
 `/imobiliario/...`. `.vercelignore` deixa o PHP de fora.
+
+## Dados estruturados e perguntas frequentes
+
+- **Perguntas frequentes** (`#faq`, depois do formulário, só na landing): as 8 de viriato.com.pt/landing/pt, com o mesmo markup (`ul.areas.new.closable`, aberto/fechado pelo `main.js`). O texto está em `FAQS` (`inc/config.php`).
+- **JSON-LD** (`inc/schema.php`), um só `@graph` gerado com `json_encode`:
+  - todas as páginas: `Organization`/`ProfessionalService`, `WebSite`, `WebPage`, `BreadcrumbList` (nos serviços com 3 níveis: Viriato › Marketing imobiliário › serviço);
+  - landing: também Launch/Experience/Growth como `Service` (com os serviços de cada pack), os Projetos Selecionados (`ItemList`) e o `FAQPage`.
+- O `FAQPage` lê o mesmo `FAQS` que a secção visível: não há texto duplicado. Os textos dos packs e dos projetos repetem os do `index.php`: ao mudar lá, mudar no `schema.php`.
+- Saiu o microdata `LocalBusiness` do rodapé (tinha `priceRange "0€ - 0€"`); o JSON-LD tem a morada, telefone e coordenadas.
 
 ## O que difere da produção (/landing/pt)
 
