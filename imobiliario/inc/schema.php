@@ -182,7 +182,7 @@ if ($landing) {
     ];
 
     $faq = [];
-    foreach (FAQS as $pergunta => $resposta) {
+    foreach (array_filter(FAQS) as $pergunta => $resposta) {
         $faq[] = ['@type' => 'Question', 'name' => $pergunta, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $resposta]];
     }
     $graph[] = [
