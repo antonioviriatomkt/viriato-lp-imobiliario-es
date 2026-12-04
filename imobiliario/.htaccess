@@ -1,0 +1,25 @@
+# viriato.com.pt/imobiliario — landing page imobiliário (PHP)
+
+DirectoryIndex index.php
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ficheiros internos: inc/ (partes das páginas) não são servidos.
+    RewriteRule ^inc(/|$) - [F,L]
+
+    # Páginas de serviço: /imobiliario/renders-3d -> servico.php?s=renders-3d
+    RewriteRule ^(renders-3d|identidade-e-impressao|visitas-virtuais|website-de-vendas|lancamento-e-pos-lancamento|video)/?$ servico.php?s=$1 [L,QSA]
+</IfModule>
+
+# Cache: CSS e JS levam ?v=<hash> no URL, por isso podem ficar em cache 1 ano.
+# Imagens, vídeo e fontes: 30 dias.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(webp|jpe?g|png|svg|ico|mp4|woff2|pdf)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>

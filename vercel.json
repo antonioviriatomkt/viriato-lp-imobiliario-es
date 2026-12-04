@@ -2,12 +2,54 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/", "destination": "/landing/pt", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/imobiliario/",
+      "permanent": false
+    },
+    {
+      "source": "/landing/pt",
+      "destination": "/imobiliario/",
+      "permanent": true
+    },
+    {
+      "source": "/landing/pt/:servico",
+      "destination": "/imobiliario/:servico",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/imobiliario",
+      "destination": "/vercel/index.html"
+    },
+    {
+      "source": "/imobiliario/",
+      "destination": "/vercel/index.html"
+    },
+    {
+      "source": "/imobiliario/:servico(renders-3d|identidade-e-impressao|visitas-virtuais|website-de-vendas|lancamento-e-pos-lancamento|video)",
+      "destination": "/vercel/:servico.html"
+    }
   ],
   "headers": [
-    { "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/(media|images|video|cf-fonts)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/imobiliario/assets/(images|video|media|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

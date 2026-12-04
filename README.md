@@ -1,66 +1,113 @@
 # Landing page — Imobiliário · Portugal
 
-Cópia estática da landing em produção em **viriato.com.pt/landing/pt** e da
-página de serviços **viriato.com.pt/landing/pt/renders-3d**, tirada a 24/11/2026.
-Substitui o protótipo de Espanha (castelhano), que fica no histórico do git.
+Landing de marketing imobiliário em **viriato.com.pt/imobiliario**, em PHP.
+A mesma landing continua na Vercel (pré-visualização, `noindex`).
 
-Sem build e sem dependências: são ficheiros estáticos, servidos pela Vercel.
+Começou como cópia de **viriato.com.pt/landing/pt** e de
+**viriato.com.pt/landing/pt/renders-3d**, tirada a 24/11/2026.
 
 ## Páginas
 
 | URL | Ficheiro |
 |---|---|
-| `/` | redireciona para `/landing/pt` |
-| `/landing/pt` | `landing/pt.html` — a landing |
-| `/landing/pt/renders-3d` | `landing/pt/renders-3d.html` — serviços |
-| `/landing/pt/identidade-e-impressao`, `/visitas-virtuais`, `/website-de-vendas`, `/lancamento-e-pos-lancamento`, `/video` | a mesma página de serviços, com o serviço respetivo destacado no índice (é assim em produção) |
+| `/imobiliario/` | `imobiliario/index.php` — a landing |
+| `/imobiliario/renders-3d`, `/identidade-e-impressao`, `/visitas-virtuais`, `/website-de-vendas`, `/lancamento-e-pos-lancamento`, `/video` | `imobiliario/servico.php` — página de serviços, com o serviço respetivo destacado no índice (`.htaccess` → `servico.php?s=…`) |
 
 ## Estrutura
 
-Os caminhos são os mesmos do site em produção:
+```
+imobiliario/          ← a pasta que vai por FTP para /imobiliario no servidor
+  .htaccess           URLs dos serviços, bloqueia inc/, cache
+  index.php           landing
+  servico.php         página de serviços (6 URL)
+  inc/
+    config.php        nonce do CSP, URL público, endpoint do formulário, lista de serviços
+    head.php          <head> (meta, canonical, CSS)
+    nav.php           barra de navegação
+    contacto.php      formulário de contacto
+    footer.php        rodapé
+    scripts.php       scripts do fim da página e dados estruturados
+  assets/             styles/, scripts/, images/, video/, media/, fonts/, cookies-pt.html
+vercel/               HTML estático gerado a partir do PHP, só para a Vercel
+tools/
+  build-vercel.php    gera vercel/*.html
+  router.php          servidor local que imita o .htaccess
+```
 
-| Pasta | O que é |
+| Ficheiro | O que é |
 |---|---|
-| `styles/mainnew.css` | a folha de estilos do site inteiro (não só da landing) |
-| `scripts/` | `main.js`, `forms.js`, `cookies.js`, jQuery |
-| `cookies/pt.html` | o fragmento do banner de cookies que o `cookies.js` vai buscar a `/cookies/pt` |
-| `images/`, `video/`, `media/` | imagens, vídeos e posters |
-| `fonts/indivisible/` + `styles/fonts.css` | Indivisible (Thin, Regular, Bold) — substitui a DM Sans de produção. O peso 300 usa a Regular: a Thin é demasiado fina em texto corrido |
-| `styles/landing.css` | Alterações da landing (hero, Thinking 360° Launch/Experience/Growth) por cima do `mainnew.css`, que se mantém igual ao de produção |
-| `scripts/tiers.js` | Thinking 360°: imagens de cada pack que mudam sozinhas (5 s, param com o rato por cima; deslizar no telemóvel) e "Pedir proposta …" (alguns serviços abrem com uma descrição, um de cada vez; no telemóvel começam fechados; sem links), que pré-seleciona o pack no formulário. Só descarrega a imagem visível e a seguinte. Layout dos serviços da homepage do viriato.com.pt (V-SHOW®), imagem e texto alternados; as imagens são provisórias |
-| `scripts/projetos.js` | Projetos Selecionados: arrastar com o dedo para mudar de projeto (telemóvel e tablet). Usa o slider do `main.js` (`hero.nav`), por isso o autoplay e a barra de progresso continuam iguais. No telemóvel as setas estão escondidas |
-| `images/tiers/` | Versões das imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`): o telemóvel recebe ~1080 px em vez de 2400 px. Ao trocar uma imagem, gerar as mesmas larguras |
-| `scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas de imagens vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`, ex. `#vh-1`); as imagens carregam de lá, uma de cada vez. Evergreen Village vem da galeria da UP Investments (`viriato.com.pt/up/#egv-1`), em cópias leves em `images/galerias/egv/`; Evergreen Pure ainda não tem galeria |
+| `assets/styles/mainnew.css` | a folha de estilos do site inteiro (igual à de produção) |
+| `assets/styles/landing.css` | alterações da landing (hero, Thinking 360° Launch/Experience/Growth) por cima do `mainnew.css` |
+| `assets/styles/fonts.css` + `assets/fonts/indivisible/` | Indivisible (Thin, Regular, Bold) — substitui a DM Sans de produção. O peso 300 usa a Regular: a Thin é demasiado fina em texto corrido |
+| `assets/scripts/` | `main.js`, `forms.js`, `cookies.js`, jQuery, e os da landing (abaixo) |
+| `assets/scripts/tiers.js` | Thinking 360°: imagens de cada pack que mudam sozinhas (5 s, param com o rato por cima; deslizar no telemóvel) e "Pedir proposta …", que pré-seleciona o pack no formulário. Só descarrega a imagem visível e a seguinte |
+| `assets/scripts/projetos.js` | Projetos Selecionados: arrastar com o dedo para mudar de projeto (telemóvel e tablet). Usa o slider do `main.js` |
+| `assets/scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`); Evergreen Village vem de cópias leves em `assets/images/galerias/egv/` |
+| `assets/images/tiers/` | Imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`). Ao trocar uma imagem, gerar as mesmas larguras |
+| `assets/cookies-pt.html` | o banner de cookies que o `cookies.js` vai buscar |
 
-## O que difere da produção
+Todos os caminhos são relativos ao `<base href>`, que o PHP calcula a partir da
+pasta: a mesma pasta funciona como `/imobiliario/` ou `/imobiliario-teste/`.
+Fora de `/imobiliario/` a página leva `noindex`.
 
-- **`<base href>`** passou de `https://viriato.com.pt/landing` para `/landing`, e
-  os URL absolutos de ficheiros e das páginas copiadas passaram a relativos —
-  para servir tudo daqui.
-- **Continuam a apontar para viriato.com.pt:** canonical, `og:*`, links para
-  páginas que não estão aqui (políticas, acessibilidade, `/landing/es`, `/en`),
-  e o **formulário** (`action="https://viriato.com.pt/pt/email"`).
-- **Duas imagens** (Clux Comporta, Natura Village) vinham de deployments antigos
-  do protótipo em `*.vercel.app`; agora estão em `media/projetos/`.
-- **Banner de cookies (`cookies/pt.html`):** as categorias opcionais começam
-  desmarcadas (caixas pré-marcadas não contam como consentimento no RGPD),
-  "Aceitar" passou a "Aceitar seleção" e o texto está em português de Portugal.
-  No telemóvel (`styles/landing.css`) o banner mostra só Rejeitar / Aceitar
-  todos / Definições de Cookies.
-- **`noindex`** em cabeçalho (`vercel.json`), para esta cópia não competir com
-  viriato.com.pt no Google.
+## Testar localmente
+
+```bash
+php -S localhost:8000 tools/router.php
+```
+
+Abrir http://localhost:8000/imobiliario/
+
+## Publicar
+
+### viriato.com.pt (FTP)
+
+1. Carregar o **conteúdo** de `imobiliario/` (incluindo `.htaccess`) para
+   `/imobiliario` no servidor. `tools/` e `vercel/` não vão.
+2. Apagar do servidor o `index.html` de teste ("HELLO world") se ainda lá estiver.
+3. Numa alteração, basta carregar os ficheiros alterados. CSS e JS levam
+   `?v=<hash>` gerado pelo PHP, por isso os browsers vão buscar a versão nova.
+
+### Vercel
+
+A Vercel não corre PHP. Depois de alterar um `.php`, gerar o HTML e fazer commit:
+
+```bash
+php tools/build-vercel.php
+```
+
+`vercel.json` serve `vercel/*.html` em `/imobiliario/...` e os ficheiros de
+`imobiliario/assets/` diretamente. `/` e `/landing/pt/...` redirecionam para
+`/imobiliario/...`. `.vercelignore` deixa o PHP de fora.
+
+## O que difere da produção (/landing/pt)
+
+- **Caminhos:** tudo em `/imobiliario/assets/`; não toca em `/styles`,
+  `/scripts`, `/images` do site principal.
+- **Scripts:** todos levam o `nonce` do CSP do site (`inc/config.php`).
+- **Formulário:** envia para `https://viriato.com.pt/pt/email` — o mesmo
+  domínio em produção, por isso sem problemas de CORS. O campo `wasSent` é
+  gerado a cada visita.
+- **Banner de cookies:** as categorias opcionais começam desmarcadas (RGPD),
+  "Aceitar" passou a "Aceitar seleção", texto em português de Portugal. Só é
+  montado depois de o jQuery carregar (antes podia não aparecer).
+- **Páginas de serviço:** usam o formulário da landing (campos obrigatórios
+  marcados, `autocomplete`).
+- **Favicons:** só os que existem (antes o JS pedia vários que davam 404).
+- **SEO:** canonical e `og:url` em `viriato.com.pt/imobiliario/…`; saíram os
+  `hreflang` para outras páginas e a meta `keywords`.
 
 ## Mantido tal como em produção
 
 - Google Tag Manager (`GTM-MZC6CVJ`), consentimento, reCAPTCHA, WhatsApp.
-- Referências que já dão 404 em produção: `video/hero.webp`, vários favicons em
-  `images/new/`, e `slider.js`/`filters.js` (comentados no HTML).
 - `lenis` por CDN (unpkg).
+- `assets/video/hero.webp` (poster dos vídeos das páginas de serviço) já dá 404
+  em produção.
 
-## Riscos conhecidos
+## Pendente fora desta pasta
 
-- **Formulário:** envia por AJAX para viriato.com.pt a partir de outro domínio —
-  é provável que o browser o bloqueie (CORS) ou que o servidor o recuse.
-- **Banner de cookies:** o `cookies.js` usa jQuery quando o fragmento chega, mas
-  o jQuery só carrega no fim da página. Em produção o servidor é lento o
-  suficiente para não se notar; numa CDN rápida o banner pode não aparecer.
+- **Redirecionar `/landing/pt` → `/imobiliario/`** no site principal. Sem
+  acesso ao resto do servidor, pode fazer-se no Cloudflare (Rules → Redirect
+  Rules, 301): `/landing/pt` → `/imobiliario/` e `/landing/pt/<serviço>` →
+  `/imobiliario/<serviço>`.
+- Acrescentar `/imobiliario/` ao sitemap (`viriato.com.pt/sitemap`).

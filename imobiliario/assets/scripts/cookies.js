@@ -97,7 +97,8 @@ function checkCookie(){
 }).catch((error) => { console.warn(error); });
 }
 var allowedCookies = [];
-checkCookie();
+// Espera pelo jQuery, que só carrega no fim da página.
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", checkCookie); else checkCookie();
 
 function buildConsentUpdate(allowedCookies) {
     var hasAnalytics = allowedCookies.indexOf('analytics') !== -1;
