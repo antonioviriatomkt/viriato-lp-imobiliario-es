@@ -69,7 +69,7 @@
 
     <link rel="stylesheet" href="assets/styles/mainnew.css?v=be0e1d3a" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07">
     <link rel="stylesheet" href="assets/styles/fonts.css?v=fd3feb20">
-    <link rel="stylesheet" href="assets/styles/landing.css?v=2084ad02">
+    <link rel="stylesheet" href="assets/styles/landing.css?v=6f54bae8">
 
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="96x96" href="assets/images/new/android-icon-96x96.png">
@@ -272,57 +272,24 @@
         </header>
         <div class="tiers-list">
         <article class="tier tier-card media-left" id="launch">
-            <div class="tier-media tier-slider svc-on" data-tier-slider data-svc-default="branding" aria-roledescription="carrossel" aria-label="Imagens Launch">
-                <!-- media of each service (scripts/tiers.js): shown while its
-                     row is open; with no row open, data-svc-default. A row
-                     with no media of its own shows the images below -->
+            <div class="tier-media" data-svc-default="branding">
+                <!-- one brand board per service (inc/board.php): shown while
+                     its row is open; otherwise the first one -->
                 <div class="svc-media brand-board active" data-svc-media="branding">
                     <div class="bb">
                         <figure class="bb-photo">
-                            <img src="assets/images/tiers/villa-heaven-board-1080.webp" srcset="assets/images/tiers/villa-heaven-board-640.webp 640w, assets/images/tiers/villa-heaven-board-1080.webp 1080w, assets/images/tiers/villa-heaven-board-1565.webp 1565w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 48vw" alt="" loading="lazy" decoding="async">
-                            <img class="bb-logo" src="assets/images/tiers/villa-heaven-logo.svg" alt="Villa Heaven — A perfect living" width="501" height="256" loading="lazy" decoding="async">
+                            <img src="assets/images/tiers/villa-heaven-board-1080.webp" srcset="assets/images/tiers/villa-heaven-board-640.webp 640w, assets/images/tiers/villa-heaven-board-1080.webp 1080w, assets/images/tiers/villa-heaven-board-1565.webp 1565w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 48vw" alt="" style="object-position: 50% 58%" loading="lazy" decoding="async">
+                            <img class="bb-logo" src="assets/images/tiers/villa-heaven-logo.svg" alt="Villa Heaven — A perfect living" loading="lazy" decoding="async">
                             <figcaption>
                                 <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Villa Heaven<span class="sep" aria-hidden="true">•</span><small>VA Properties</small></p>
                             </figcaption>
                         </figure>
                         <ul class="bb-palette" aria-label="Paleta de cores Villa Heaven">
-                            <li style="--sw: #8ebdd1"><span>#8EBDD1</span></li>
-                            <li style="--sw: #eee7e7"><span>#EEE7E7</span></li>
-                            <li style="--sw: #c2946f"><span>#C2946F</span></li>
+                            <li style="--sw: #8EBDD1"><span>#8EBDD1</span></li>
+                            <li style="--sw: #EEE7E7"><span>#EEE7E7</span></li>
+                            <li style="--sw: #C2946F"><span>#C2946F</span></li>
                         </ul>
                     </div>
-                </div>
-                <div class="tier-slides" aria-hidden="true">
-                    <figure class="active" aria-roledescription="slide" aria-label="1 de 5">
-                        <img data-src="assets/images/tiers/villa-heaven-1080.webp" data-srcset="assets/images/tiers/villa-heaven-640.webp 640w, assets/images/tiers/villa-heaven-1080.webp 1080w, assets/images/tiers/villa-heaven-1600.webp 1600w, assets/images/tiers/villa-heaven-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Heaven" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Villa Heaven<span class="sep" aria-hidden="true">•</span><small>VA Properties</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="2 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/natura-village-identidade-1080.webp" data-srcset="assets/images/tiers/natura-village-identidade-640.webp 640w, assets/images/tiers/natura-village-identidade-1080.webp 1080w, assets/images/tiers/natura-village-identidade-1600.webp 1600w, assets/images/tiers/natura-village-identidade-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Natura Village" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Natura Village<span class="sep" aria-hidden="true">•</span><small>Farimóvel</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="3 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/natura-village-1080.webp" data-srcset="assets/images/tiers/natura-village-640.webp 640w, assets/images/tiers/natura-village-1080.webp 1080w, assets/images/tiers/natura-village-1600.webp 1600w, assets/images/tiers/natura-village-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Natura Village" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Natura Village<span class="sep" aria-hidden="true">•</span><small>Farimóvel</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="4 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/evergreen-pure-1080.webp" data-srcset="assets/images/tiers/evergreen-pure-640.webp 640w, assets/images/tiers/evergreen-pure-1080.webp 1080w, assets/images/tiers/evergreen-pure-1600.webp 1600w, assets/images/tiers/evergreen-pure-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Evergreen Pure" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Evergreen Pure<span class="sep" aria-hidden="true">•</span><small>UP Investments</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="5 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/torre-1080.webp" data-srcset="assets/images/tiers/torre-640.webp 640w, assets/images/tiers/torre-1080.webp 1080w, assets/images/tiers/torre-1600.webp 1600w, assets/images/tiers/torre-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Torre" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Torre<span class="sep" aria-hidden="true">•</span><small>Vanguard Properties</small></p>
-                        </figcaption>
-                    </figure>
                 </div>
             </div>
             <div class="tier-panel">
@@ -705,7 +672,7 @@
 <script src="assets/scripts/galeria.js?v=e94b77ae" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
 <script src="assets/scripts/vshow.js?v=bc5b4f2c" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
 <script src="assets/scripts/nav.js?v=647f1fc9" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
-<script src="assets/scripts/tiers.js?v=7ffa6a89" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
+<script src="assets/scripts/tiers.js?v=21fc77ab" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
 <script src="assets/scripts/projetos.js?v=519e18b8" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
 <script src="assets/scripts/forms.js?v=e0da7155" nonce="230230d3d82ce796c18a761f8cfb29315182a8d9125f60a1017bffdf47462b07"></script>
 

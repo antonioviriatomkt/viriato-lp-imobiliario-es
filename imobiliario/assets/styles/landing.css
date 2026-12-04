@@ -322,11 +322,10 @@ section.tabs.new.tiers { pointer-events: auto; }
   .tier-services li, .tier-services .tog, .tier-cta { transition: none; }
 }
 
-/* ---- media of each service (scripts/tiers.js) ----
+/* ---- media of each service (Launch; scripts/tiers.js) ----
    Each service row can have its own media in the tier's image slot
-   (.svc-media[data-svc-media], matched by li[data-media]): a composition, a
-   video or a single image. While one is shown the slider is hidden and
-   paused. Each .svc-media is a size container, so what is inside lays out
+   (.svc-media[data-svc-media], matched by li[data-media]): the brand boards
+   of inc/board.php, or a video. They crossfade. Each .svc-media is a size container, so what is inside lays out
    by the slot's own shape (it is 4:3 on phones, tall on tablets, and either
    on desktops), not by the screen width. */
 .svc-media {
@@ -341,12 +340,6 @@ section.tabs.new.tiers { pointer-events: auto; }
   opacity: 1;
   visibility: visible;
   transition: opacity .6s ease, visibility 0s;
-}
-.tier-slides { transition: opacity .6s ease, visibility 0s; }
-.tier-media.svc-on .tier-slides {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .6s ease, visibility 0s linear .6s;
 }
 .svc-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -388,7 +381,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   background: #0b2a3a;
   box-shadow: 0 2.5cqmin 7cqmin -2cqmin rgba(0, 0, 0, .7);
 }
-.tier-media .bb-photo > img:first-child { object-position: 50% 58%; } /* keep the shoreline in the frame */
+.tier-media .bb-photo > img:first-child { object-position: 50% 58%; } /* default crop; each board can set its own (focus in inc/board.php) */
 .tier-media .bb-logo {
   inset: auto;
   top: 47%;
@@ -439,7 +432,6 @@ section.tabs.new.tiers { pointer-events: auto; }
   .bb { grid-template-columns: none; grid-template-rows: minmax(0, 1fr) min(17%, 24cqw); }
   .bb-palette { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tier-media .bb-logo { width: 66%; }
-  .tier-media .bb-photo > img:first-child { object-position: 50% 62%; }
 }
 /* phones: the board is small, so the logo takes more of the photo */
 @container svc (max-width: 480px) {
@@ -466,7 +458,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   to   { translate: 0 .8cqmin; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .svc-media, .tier-slides { transition: none; }
+  .svc-media { transition: none; }
   .svc-media.active .bb-photo,
   .svc-media.active .bb-palette li { animation: none; }
 }
