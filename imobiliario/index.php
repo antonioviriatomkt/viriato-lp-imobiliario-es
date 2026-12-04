@@ -114,39 +114,13 @@ require __DIR__ . '/inc/nav.php';
         </header>
         <div class="tiers-list">
         <article class="tier tier-card media-left" id="launch">
-            <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Launch">
-                <div class="tier-slides">
-                    <figure class="active" aria-roledescription="slide" aria-label="1 de 5">
-                        <img src="assets/images/tiers/villa-heaven-1080.webp" srcset="assets/images/tiers/villa-heaven-640.webp 640w, assets/images/tiers/villa-heaven-1080.webp 1080w, assets/images/tiers/villa-heaven-1600.webp 1600w, assets/images/tiers/villa-heaven-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Heaven" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Villa Heaven<span class="sep" aria-hidden="true">•</span><small>VA Properties</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="2 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/natura-village-identidade-1080.webp" data-srcset="assets/images/tiers/natura-village-identidade-640.webp 640w, assets/images/tiers/natura-village-identidade-1080.webp 1080w, assets/images/tiers/natura-village-identidade-1600.webp 1600w, assets/images/tiers/natura-village-identidade-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Natura Village" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Natura Village<span class="sep" aria-hidden="true">•</span><small>Farimóvel</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="3 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/natura-village-1080.webp" data-srcset="assets/images/tiers/natura-village-640.webp 640w, assets/images/tiers/natura-village-1080.webp 1080w, assets/images/tiers/natura-village-1600.webp 1600w, assets/images/tiers/natura-village-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Natura Village" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Natura Village<span class="sep" aria-hidden="true">•</span><small>Farimóvel</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="4 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/evergreen-pure-1080.webp" data-srcset="assets/images/tiers/evergreen-pure-640.webp 640w, assets/images/tiers/evergreen-pure-1080.webp 1080w, assets/images/tiers/evergreen-pure-1600.webp 1600w, assets/images/tiers/evergreen-pure-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Evergreen Pure" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Evergreen Pure<span class="sep" aria-hidden="true">•</span><small>UP Investments</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="5 de 5" aria-hidden="true">
-                        <img data-src="assets/images/tiers/torre-1080.webp" data-srcset="assets/images/tiers/torre-640.webp 640w, assets/images/tiers/torre-1080.webp 1080w, assets/images/tiers/torre-1600.webp 1600w, assets/images/tiers/torre-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Torre" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Torre<span class="sep" aria-hidden="true">•</span><small>Vanguard Properties</small></p>
-                        </figcaption>
-                    </figure>
-                </div>
+            <div class="tier-media tier-video">
+                <!-- Vídeo do Launch: assets/video/launch.webm (Chrome, Firefox, Android) e launch.mp4 (Safari).
+                     Só descarrega e toca quando a secção aparece no ecrã (scripts/tiers.js). -->
+                <video muted loop playsinline preload="none" poster="assets/video/launch-poster.webp" aria-label="Exemplos de trabalhos Launch: renders, identidade e materiais de venda">
+                    <source data-src="assets/video/launch.webm" type="video/webm">
+                    <source data-src="assets/video/launch.mp4" type="video/mp4">
+                </video>
             </div>
             <div class="tier-panel">
                 <h4>Launch</h4>

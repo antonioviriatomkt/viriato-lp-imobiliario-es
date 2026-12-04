@@ -1,6 +1,7 @@
 /* Thinking 360° — Launch / Experience / Growth, in the layout of the
    viriato.com.pt homepage services (V-SHOW®): images beside a card.
 
+   - Launch shows a looping video (loaded and played only on screen).
    - Images change on their own every 5 s (crossfade), only while the tier is
      on screen; they pause under the mouse, and don't move
      for visitors who ask for reduced motion. Swipe changes them on phones.
@@ -69,6 +70,30 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? i + 1 : i - 1); run(); }
       x0 = null;
     }, { passive: true });
+  });
+
+  // Launch video: the files are only downloaded once the section is close,
+  // and it plays only while on screen. With reduced motion it stays on the
+  // poster (first frame).
+  document.querySelectorAll('.tier-video video').forEach(function (video) {
+    function load() {
+      if (video._loaded) return;
+      video._loaded = true;
+      video.querySelectorAll('source[data-src]').forEach(function (src) {
+        src.src = src.dataset.src;
+        src.removeAttribute('data-src');
+      });
+      video.load();
+    }
+    if (still) return;
+    if (!('IntersectionObserver' in window)) { load(); video.play().catch(function () {}); return; }
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) load();
+    }, { rootMargin: '400px 0px' }).observe(video);
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { load(); video.play().catch(function () {}); }
+      else video.pause();
+    }, { threshold: 0.25 }).observe(video);
   });
 
   // services dropdowns: one open per tier; opening and closing slide (the
