@@ -20,7 +20,7 @@
   font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.6;
   font-weight: 300;
-  color: rgba(255, 255, 255, .88);
+  color: #fff; /* as the hero text on the homepage */
   text-align: center;
 }
 
@@ -82,7 +82,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   font-size: 18px;
   line-height: 1.75;
   font-weight: 300;
-  color: rgba(255, 255, 255, .62);
+  color: #959CA5; /* as the body text on the homepage */
 }
 .tier-panel > p + p { margin-top: .9em; }
 /* card: as the V-SHOW® card on the homepage (section.list > header) */
