@@ -118,6 +118,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   font-weight: 400;
   line-height: 30px;
   color: #fff;
+  transition: background-color .25s ease, border-color .25s ease, border-radius .25s ease, box-shadow .25s ease;
 }
 .tier-services li > span,
 .tier-services summary > span { flex: 1; }
@@ -125,7 +126,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 .tier-services li > span,
 .tier-services summary > span,
 .tier-cta-label { line-height: max(20px, 1em); }
-.tier-services li.has-more { display: block; padding: 0; transition: background-color .25s ease; }
+.tier-services li.has-more { display: block; padding: 0; }
 .tier-services li.has-more.is-open {
   border-radius: 25px;
   background-color: rgba(var(--c--1), .5);
@@ -196,7 +197,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   font-weight: 300;
   line-height: 30px;
   text-decoration: none;
-  transition: background-color .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .tier-cta svg {
   flex: none;
@@ -207,7 +208,18 @@ section.tabs.new.tiers { pointer-events: auto; }
   fill: #fff;
   transition: transform .2s ease;
 }
-@media (hover: hover) {
+/* hover: as the V-SHOW® list on the homepage (mainnew.css, ul.areas.new >
+   li:hover and li a:hover): solid border, a wide soft glow, 10px corners
+   (also on the open row) and, on "Pedir proposta", the filled background.
+   Only with a mouse, as on the homepage. The timing is ours (quicker). */
+@media (hover: hover) and (pointer: fine) {
+  .tier-services li:hover,
+  .tier-services li.has-more.is-open:hover,
+  .tier-cta:hover {
+    border-radius: 10px;
+    border-color: rgb(var(--c--2));
+    box-shadow: 0 0 200px rgba(var(--c--2), .3);
+  }
   .tier-cta:hover { background-color: var(--color-2); }
   .tier-cta:hover svg { transform: translateX(4px); }
 }
@@ -307,7 +319,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   .tier-cta .orb, .tier-proj .dot { animation: none; }
   .tier-slides figure, .tier-slides figure img,
-  .tier-services li.has-more, .tier-services .tog { transition: none; }
+  .tier-services li, .tier-services .tog, .tier-cta { transition: none; }
 }
 
 /* Projetos Selecionados — phones change project by dragging with the finger
