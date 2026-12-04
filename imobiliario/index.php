@@ -114,12 +114,8 @@ require __DIR__ . '/inc/nav.php';
         </header>
         <div class="tiers-list">
         <article class="tier tier-card media-left" id="launch">
-            <div class="tier-media tier-video">
-                <!-- Vídeo do Launch: assets/video/launch.mp4 (alta qualidade, sem som).
-                     Só descarrega e toca quando a secção aparece no ecrã (scripts/tiers.js). -->
-                <video muted loop playsinline preload="none" poster="assets/video/launch-poster.webp" aria-label="Exemplos de trabalhos Launch: renders, identidade e materiais de venda">
-                    <source data-src="assets/video/launch.mp4" type="video/mp4">
-                </video>
+            <div class="tier-media">
+                <!-- Launch: espaço vazio por agora (imagens ou vídeo a definir). -->
             </div>
             <div class="tier-panel">
                 <h4>Launch</h4>

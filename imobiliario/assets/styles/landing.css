@@ -240,14 +240,6 @@ section.tabs.new.tiers { pointer-events: auto; }
   height: 100%;
   object-fit: cover;
 }
-/* Launch: a looping video instead of the images (scripts/tiers.js plays it on screen) */
-.tier-video video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .tier-slides { position: absolute; inset: 0; touch-action: pan-y; } /* horizontal swipes change the image */
 .tier-slides figure {
   position: absolute;
