@@ -5,11 +5,11 @@
             <h3>Fale connosco</h3>
             <p class="contacts">
                 <strong>José Viriato</strong> · CEO<br>
-                <a class="gemail" data-origem="formulario" href="mailto:joseviriato@viriato.com.pt">joseviriato@viriato.com.pt</a><br>
+                <a class="gemail" data-origem="formulario" href="mailto:jviriato@viriato.com.pt">jviriato@viriato.com.pt</a><br>
                 <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351966226908?text=">WhatsApp +351 966 226 908</a><br><br>
                 <strong>António Dias</strong> · Digital Marketing Strategist<br>
                 <a class="gemail" data-origem="formulario" href="mailto:antoniodias@viriato.com.pt">antoniodias@viriato.com.pt</a><br>
-                <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351939905223?text=">WhatsApp +351 939 905 223</a>
+                <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351966226908?text=">WhatsApp +351 966 226 908</a>
             </p>
         </header>
         <form id="contactoForm" method="post" enctype="multipart/form-data" action="<?= e(FORM_ACTION) ?>" class="cometo" data-name="contacto" data-area="contacto">
