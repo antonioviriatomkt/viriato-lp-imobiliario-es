@@ -5,11 +5,8 @@
             <h3>Fale connosco</h3>
             <p class="contacts">
                 <strong>José Viriato</strong> · CEO<br>
-                <a class="gemail" data-origem="formulario" href="mailto:joseviriato@viriato.com.pt">joseviriato@viriato.com.pt</a><br>
-                <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351966226908?text=">WhatsApp +351 966 226 908</a><br><br>
-                <strong>António Dias</strong> · Digital Marketing Strategist<br>
-                <a class="gemail" data-origem="formulario" href="mailto:antoniodias@viriato.com.pt">antoniodias@viriato.com.pt</a><br>
-                <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351939905223?text=">WhatsApp +351 939 905 223</a>
+                <a class="gemail" data-origem="formulario" href="mailto:jviriato@viriato.com.pt">jviriato@viriato.com.pt</a><br>
+                <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351966226908?text=">WhatsApp +351 966 226 908</a>
             </p>
         </header>
         <form id="contactoForm" method="post" enctype="multipart/form-data" action="<?= e(FORM_ACTION) ?>" class="cometo" data-name="contacto" data-area="contacto">
@@ -23,6 +20,7 @@
             <input type="hidden" name="gbraid" value="">
             <input type="hidden" name="wasSent" value="<?= defined('WAS_SENT') ? WAS_SENT : bin2hex(random_bytes(16)) ?>">
             <input id="action" name="action" type="hidden" value="landing" />
+            <input id="services" name="services" type="hidden" value="" />
             <input id="contacto-recaptcha" type="hidden" name="g-recaptcha-response" value="" />
             <div class="input half">
                 <label for="name">Nome <span class="req" aria-hidden="true">*</span></label>
@@ -40,17 +38,7 @@
                 <label for="tel">Telefone / WhatsApp</label>
                 <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+351"/>
             </div>
-            <div class="input half">
-                <label for="services">De que serviço precisa? <span class="req" aria-hidden="true">*</span></label>
-                <select id="services" name="services" required>
-                    <option selected disabled value="">Selecione uma opção...</option>
-                    <option value="Launch">Launch</option>
-                    <option value="Growth">Growth</option>
-                    <option value="Experience">Experience</option>
-                    <option value="Ainda não sei">Ainda não sei</option>
-                </select>
-            </div>
-            <div class="input half">
+            <div class="input">
                 <label for="when">Quando precisa?</label>
                 <select id="when" name="when">
                     <option selected disabled value="">Selecione uma opção...</option>
