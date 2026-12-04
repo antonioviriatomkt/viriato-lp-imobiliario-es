@@ -4,7 +4,7 @@
         <header>
             <h2>Perguntas frequentes</h2>
             <ul class="areas new closable noscroll">
-<?php foreach (FAQS as $pergunta => $resposta): ?>
+<?php foreach (array_filter(FAQS) as $pergunta => $resposta): ?>
                 <li>
                     <button type="button">
                         <picture class="hidden"></picture>

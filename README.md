@@ -84,7 +84,7 @@ php tools/build-vercel.php
 
 ## Dados estruturados e perguntas frequentes
 
-- **Perguntas frequentes** (`#faq`, depois do formulário, só na landing): as 8 de viriato.com.pt/landing/pt, com o mesmo markup (`ul.areas.new.closable`, aberto/fechado pelo `main.js`). O texto está em `FAQS` (`inc/config.php`).
+- **Perguntas frequentes** (`#faq`, depois do formulário, só na landing): as 8 de viriato.com.pt/landing/pt e mais 8 com respostas tiradas do orçamento-tipo (serviços, entregas, fatores de preço e condições, sem preços nem clientes), com o markup de produção (`ul.areas.new.closable`, aberto/fechado pelo `main.js`). O texto está em `FAQS` (`inc/config.php`). Uma resposta `null` fica fora da página e do JSON-LD (pergunta à espera de resposta).
 - **JSON-LD** (`inc/schema.php`), um só `@graph` gerado com `json_encode`:
   - todas as páginas: `Organization`/`ProfessionalService`, `WebSite`, `WebPage`, `BreadcrumbList` (nos serviços com 3 níveis: Viriato › Marketing imobiliário › serviço);
   - landing: também Launch/Experience/Growth como `Service` (com os serviços de cada pack), os Projetos Selecionados (`ItemList`) e o `FAQPage`.
