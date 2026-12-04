@@ -43,23 +43,20 @@
         </picture>
 
             </div>
-    <div class="local" itemscope="" itemtype="http://schema.org/LocalBusiness">
-        <span class="hidden" itemprop="name">Viriato & Viriato S.A.</span>
-        <span class="hidden" itemprop="priceRange">0€ - 0€</span>
-        <img class="hidden" itemprop="image" alt="Viriato" src="assets/images/apple-icon-precomposed.png">
+    <div class="local">
         <ul>
             <li>
-                <p itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress">
-                    <span itemprop="name" class="title">Viriato & Viriato S.A.</span><br> <span itemprop="streetAddress">Z.I. de Barrô - Biscato, Aptd. 63</span>
-                    <span itemprop="postalCode">3754-001 </span><br> <span itemprop="addressLocality">Barrô - Águeda, Portugal</span> <span class="hidden" itemprop="addressCountry">PT</span>
+                <p>
+                    <span class="title">Viriato & Viriato S.A.</span><br> <span>Z.I. de Barrô - Biscato, Aptd. 63</span>
+                    <span>3754-001 </span><br> <span>Barrô - Águeda, Portugal</span> <span class="hidden">PT</span>
                 </p>
             </li>
             <li>
-                <a class="clean gtel" data-origem="rodape" href="tel:+351 234 640 399"><span itemprop="telephone">+351 234 640 399</span> *</a>
+                <a class="clean gtel" data-origem="rodape" href="tel:+351 234 640 399"><span>+351 234 640 399</span> *</a>
             </li>
             <li>
                 <a class="clean gemail" data-origem="rodape" href="mailto:hello@viriato.com.pt">
-                    <span class="notranslate" itemprop="email">hello@viriato.com.pt</span>
+                    <span class="notranslate">hello@viriato.com.pt</span>
                 </a>
             </li>
             <li>
@@ -71,11 +68,5 @@
                 </p>
             </li>
         </ul>
-        <span class="hidden" itemprop="geo" itemscope="" itemtype="http://schema.org/GeoCoordinates">
-            <meta itemprop="latitude" content="40.536833">
-            <meta itemprop="longitude" content=" -8.460117">
-            <span class="hidden lat">40.536833</span>
-            <span class="hidden lng"> -8.460117</span>
-        </span>
     </div>
 </section></main>

@@ -45,3 +45,25 @@ function e(string $s): string
 {
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
+
+// Perguntas frequentes da landing (as de viriato.com.pt/landing/pt). Uma só
+// fonte para a secção visível (inc/faq.php) e para o FAQPage do JSON-LD
+// (inc/schema.php): os dois mostram sempre o mesmo texto.
+const FAQS = [
+    'Que serviços podemos contratar?'
+        => 'Desenvolvemos renders 3D, identidade e materiais impressos, visitas virtuais, websites de vendas, vídeo e soluções de lançamento e pós-lançamento para projetos imobiliários.',
+    'Podemos contratar apenas um serviço ou uma solução completa?'
+        => 'Sim. Podemos desenvolver um serviço específico ou combinar várias áreas numa solução integrada. A proposta é adaptada aos objetivos, à fase e às necessidades de cada projeto.',
+    'O que precisam para preparar uma proposta?'
+        => 'Depende do serviço pretendido. Começamos por compreender o projeto, os objetivos, os materiais já disponíveis e os prazos. A partir dessa informação, identificamos o que é necessário e preparamos uma proposta adequada.',
+    'Em que fase do projeto devem entrar?'
+        => 'Podemos entrar em diferentes fases, desde a definição da identidade e preparação do lançamento até à produção de materiais ou ao acompanhamento após a entrada no mercado. Quanto mais cedo participarmos, mais fácil será assegurar coerência entre todas as peças.',
+    'Conseguem trabalhar com uma data de lançamento já definida?'
+        => 'Sim, desde que o âmbito e o calendário sejam viáveis. Antes de avançarmos, analisamos os materiais disponíveis, as entregas necessárias e a data prevista. Depois, definimos um plano de trabalho com etapas e prazos claros.',
+    'Como funcionam as revisões e aprovações?'
+        => 'As etapas de revisão e aprovação são definidas na proposta, de acordo com os serviços e a dimensão do projeto. Desta forma, todas as partes sabem o que está incluído e quando devem dar feedback.',
+    'Quanto custa um projeto?'
+        => 'O investimento depende dos serviços, da complexidade, do número de peças e dos prazos. Depois de conhecermos o projeto, enviamos uma proposta detalhada com o âmbito, as entregas e as condições.',
+    'Trabalham com clientes fora de Portugal?'
+        => 'Sim. Trabalhamos remotamente com clientes e equipas noutros mercados. Quando o projeto exige captação de imagem, visitas ao local ou acompanhamento presencial, avaliamos a melhor solução em conjunto.',
+];
