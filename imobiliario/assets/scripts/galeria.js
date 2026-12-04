@@ -79,31 +79,31 @@
     "egv": {
       "title": "Evergreen Village",
       "images": [
-        "/images/galerias/egv/egv1.webp",
-        "/images/galerias/egv/egv2.webp",
-        "/images/galerias/egv/egv3.webp",
-        "/images/galerias/egv/egv4.webp",
-        "/images/galerias/egv/egv5.webp",
-        "/images/galerias/egv/egv6.webp",
-        "/images/galerias/egv/egv7.webp",
-        "/images/galerias/egv/egv8.webp",
-        "/images/galerias/egv/egv9.webp",
-        "/images/galerias/egv/egv10.webp",
-        "/images/galerias/egv/egv11.webp",
-        "/images/galerias/egv/egv12.webp",
-        "/images/galerias/egv/egv13.webp",
-        "/images/galerias/egv/egv14.webp",
-        "/images/galerias/egv/egv15.webp",
-        "/images/galerias/egv/egv16.webp",
-        "/images/galerias/egv/egv17.webp",
-        "/images/galerias/egv/egv18.webp",
-        "/images/galerias/egv/egv19.webp"
+        "assets/images/galerias/egv/egv1.webp",
+        "assets/images/galerias/egv/egv2.webp",
+        "assets/images/galerias/egv/egv3.webp",
+        "assets/images/galerias/egv/egv4.webp",
+        "assets/images/galerias/egv/egv5.webp",
+        "assets/images/galerias/egv/egv6.webp",
+        "assets/images/galerias/egv/egv7.webp",
+        "assets/images/galerias/egv/egv8.webp",
+        "assets/images/galerias/egv/egv9.webp",
+        "assets/images/galerias/egv/egv10.webp",
+        "assets/images/galerias/egv/egv11.webp",
+        "assets/images/galerias/egv/egv12.webp",
+        "assets/images/galerias/egv/egv13.webp",
+        "assets/images/galerias/egv/egv14.webp",
+        "assets/images/galerias/egv/egv15.webp",
+        "assets/images/galerias/egv/egv16.webp",
+        "assets/images/galerias/egv/egv17.webp",
+        "assets/images/galerias/egv/egv18.webp",
+        "assets/images/galerias/egv/egv19.webp"
       ]
     },
     "ep": {
       "title": "Evergreen Pure",
       "images": [
-        "/images/evergreen-pure.webp",
+        "assets/images/evergreen-pure.webp",
         "https://viriato.com.pt/media/resized/T1---Evergreen-Pure-2000.jpg",
         "https://viriato.com.pt/media/resized/T2---Evergreen-Pure-2000.jpg"
       ]

@@ -724,7 +724,8 @@ $(document).on('click','aside nav a:not(.contact)',function(){
 
     let hash = $(this).attr('href').split('#');
     hash.reverse();
-    window.history.pushState({},'','/landing/'+$('html').attr('lang')+'/'+hash[0]);
+    // URL relativo ao <base href> (ex. /imobiliario/renders-3d)
+    window.history.pushState({},'',new URL(hash[0], document.baseURI).pathname);
     $('ul.areas, aside, button.showfilters').removeClass('show');
 });
 

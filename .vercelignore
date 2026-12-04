@@ -1,0 +1,6 @@
+# A Vercel não corre PHP: serve vercel/*.html (gerado por tools/build-vercel.php)
+imobiliario/*.php
+imobiliario/inc
+imobiliario/.htaccess
+tools
+scratch_slices
