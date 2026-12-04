@@ -46,6 +46,7 @@ tools/
 | `assets/scripts/projetos.js` | Projetos Selecionados: arrastar com o dedo para mudar de projeto (telemóvel e tablet). Usa o slider do `main.js` |
 | `assets/scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`); Evergreen Village vem de cópias leves em `assets/images/galerias/egv/` |
 | `assets/images/tiers/` | Imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`). Ao trocar uma imagem, gerar as mesmas larguras |
+| Media de cada serviço | No Thinking 360°, um serviço com `data-media="x"` mostra no espaço da imagem o seu `.svc-media[data-svc-media="x"]` (composição, vídeo ou imagem) enquanto está aberto; sem nenhum aberto, o `data-svc-default` do `.tier-media`; um serviço sem media própria mostra o carrossel. Um vídeo leva o ficheiro em `data-src` (só descarrega quando é mostrado). Primeiro caso: Branding e identidade (Launch), o quadro da Villa Heaven — foto, logótipo `villa-heaven-logo.svg` e paleta, que se arruma pela forma do espaço (container queries em `landing.css`) |
 | `assets/cookies-pt.html` | o banner de cookies que o `cookies.js` vai buscar |
 
 Todos os caminhos são relativos ao `<base href>`, que o PHP calcula a partir da
