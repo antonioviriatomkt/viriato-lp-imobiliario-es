@@ -60,7 +60,6 @@ $graph[] = [
     ]],
     'employee' => [
         ['@type' => 'Person', 'name' => 'José Viriato', 'jobTitle' => 'CEO', 'worksFor' => ['@id' => $org]],
-        ['@type' => 'Person', 'name' => 'António Dias', 'jobTitle' => 'Digital Marketing Strategist', 'worksFor' => ['@id' => $org]],
     ],
 ];
 

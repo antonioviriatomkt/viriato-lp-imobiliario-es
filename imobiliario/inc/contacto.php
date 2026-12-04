@@ -6,9 +6,6 @@
             <p class="contacts">
                 <strong>José Viriato</strong> · CEO<br>
                 <a class="gemail" data-origem="formulario" href="mailto:jviriato@viriato.com.pt">jviriato@viriato.com.pt</a><br>
-                <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351966226908?text=">WhatsApp +351 966 226 908</a><br><br>
-                <strong>António Dias</strong> · Digital Marketing Strategist<br>
-                <a class="gemail" data-origem="formulario" href="mailto:antoniodias@viriato.com.pt">antoniodias@viriato.com.pt</a><br>
                 <a class="gwhatsapp" data-origem="formulario" target="_blank" href="https://wa.me/351966226908?text=">WhatsApp +351 966 226 908</a>
             </p>
         </header>
