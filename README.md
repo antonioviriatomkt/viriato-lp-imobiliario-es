@@ -32,6 +32,13 @@ Os caminhos são os mesmos do site em produção:
 | `images/tiers/` | Versões das imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`): o telemóvel recebe ~1080 px em vez de 2400 px. Ao trocar uma imagem, gerar as mesmas larguras |
 | `scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas de imagens vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`, ex. `#vh-1`); as imagens carregam de lá, uma de cada vez. Evergreen Village vem da galeria da UP Investments (`viriato.com.pt/up/#egv-1`), em cópias leves em `images/galerias/egv/`; Evergreen Pure ainda não tem galeria |
 
+## Dados estruturados e FAQ
+
+- **Perguntas frequentes** (`#faq`, depois do formulário): as mesmas 8 perguntas e o mesmo markup de viriato.com.pt/landing/pt (`ul.areas.new.closable`, aberto/fechado pelo `main.js`).
+- **JSON-LD** num só `@graph` no fim do `landing/pt.html`: `Organization`/`ProfessionalService`, `WebSite`, `WebPage`, os três packs Thinking 360° como `Service` (com os serviços de cada um), `ItemList` dos Projetos Selecionados, `FAQPage` e `BreadcrumbList`. Substitui os três blocos antigos e o microdata `LocalBusiness` do rodapé (tinha `priceRange "0€ - 0€"`).
+- **O `FAQPage` repete as perguntas palavra por palavra:** ao mudar uma pergunta, mudar as duas.
+- **Canonical** passou de `/pt/landing` (404 em produção) para `/landing/pt`; saiu o `hreflang="en"` (`/en/landing`, também 404).
+
 ## O que difere da produção
 
 - **`<base href>`** passou de `https://viriato.com.pt/landing` para `/landing`, e
