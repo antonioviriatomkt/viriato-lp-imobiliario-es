@@ -424,6 +424,12 @@ section.tabs.new.tiers { pointer-events: auto; }
 @media (min-width: 800px) {
   .tier-media.tier-boards { align-self: center; min-height: 0; aspect-ratio: 3 / 2; }
 }
+/* a tier with boards splits the width evenly: the board needs less width
+   than the photos did, and the card beside it gets room so its rows don't
+   stack into a tall column */
+@media (min-width: 1100px) {
+  .tier.has-boards { grid-template-columns: 1fr 1fr; }
+}
 /* phones: the board is small, so the logo takes more of the photo */
 @container svc (max-width: 480px) {
   .tier-media .bb-logo { width: 62%; }
