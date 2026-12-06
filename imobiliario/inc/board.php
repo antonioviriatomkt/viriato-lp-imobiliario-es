@@ -52,7 +52,7 @@ function brand_board(array $b, bool $active): void
                         </figure>
                         <ul class="bb-palette" aria-label="Paleta de cores <?= e($b['project']) ?>">
 <?php foreach ($b['colors'] as $c): ?>
-                            <li style="--sw: <?= e($c) ?>"><span><?= e(strtoupper($c)) ?></span></li>
+                            <li style="--sw: <?= e($c) ?>"><span class="visually-hidden"><?= e(strtoupper($c)) ?></span></li>
 <?php endforeach; ?>
                         </ul>
                     </div>

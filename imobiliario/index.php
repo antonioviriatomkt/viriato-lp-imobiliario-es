@@ -115,7 +115,7 @@ require __DIR__ . '/inc/nav.php';
         </header>
         <div class="tiers-list">
         <article class="tier tier-card media-left" id="launch">
-            <div class="tier-media" data-svc-default="<?= e(BOARDS[0]['key']) ?>">
+            <div class="tier-media tier-boards" data-svc-default="<?= e(BOARDS[0]['key']) ?>">
                 <!-- one brand board per service (inc/board.php): shown while
                      its row is open; otherwise the first one -->
 <?php foreach (BOARDS as $n => $b) brand_board($b, $n === 0); ?>
