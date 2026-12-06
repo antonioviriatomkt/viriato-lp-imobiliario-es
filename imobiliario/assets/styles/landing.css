@@ -345,31 +345,17 @@ section.tabs.new.tiers { pointer-events: auto; }
 
 /* Branding e identidade — a brand board, as in the brand book: the key photo
    with the logo on it and the palette in a column on its right, at every
-   size. The board keeps a landscape shape (photo about 4:3): in a tall slot
-   (the card beside it is long) it sits in the middle of the slot instead of
-   stretching the photo. */
-.brand-board {
-  background:
-    radial-gradient(circle at 85% 10%, rgba(142, 189, 209, .16), transparent 55%),
-    radial-gradient(circle at 10% 95%, rgba(194, 148, 111, .14), transparent 55%),
-    #070d18;
-}
+   size. It fills the slot edge to edge, as the images of the other tiers do,
+   and is as tall as the card beside it. */
+.tier-media.tier-boards { background: none; }
 .bb {
-  --gap: 12px;
-  --pad: 18px;
-  --gap: 2.4cqmin;
-  --pad: 6cqmin;
-  --r: clamp(6px, 2.2cqmin, 16px);
+  --gap: 10px;
+  --r: 25px;
   position: absolute;
   inset: 0;
-  height: 100%;
-  height: min(100%, 66cqw);
-  margin: auto 0;
-  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 21%;
   gap: var(--gap);
-  padding: var(--pad);
 }
 .bb-photo {
   position: relative;
@@ -419,10 +405,13 @@ section.tabs.new.tiers { pointer-events: auto; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* the slot itself takes the board's shape instead of stretching to the
-   height of the card beside it (phones keep their 4:3 slot) */
-@media (min-width: 800px) {
-  .tier-media.tier-boards { align-self: center; min-height: 0; aspect-ratio: 3 / 2; }
+@media (max-width: 799px) {
+  .bb { --gap: 8px; --r: 14px; }
+}
+/* tall slot (tablets, desktops): the photo is portrait, the shoreline
+   lower down; the logo goes up onto the dark water so it stays readable */
+@container svc (max-aspect-ratio: 1 / 1) {
+  .tier-media .bb-logo { top: 40%; }
 }
 /* a tier with boards splits the width evenly: the board needs less width
    than the photos did, and the card beside it gets room so its rows don't
