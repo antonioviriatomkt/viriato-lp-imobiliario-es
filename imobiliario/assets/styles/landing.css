@@ -345,8 +345,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 
 /* Branding e identidade — a brand board, as in the brand book: the key photo
    with the logo on it and the palette in a column on its right, at every
-   size. It fills the slot edge to edge, as the images of the other tiers do,
-   and is as tall as the card beside it. */
+   size. It fills the slot edge to edge, as the images of the other tiers do. */
 .tier-media.tier-boards { background: none; }
 .bb {
   --gap: 10px;
@@ -367,7 +366,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 .tier-media .bb-photo > img:first-child { object-position: 50% 58%; } /* default crop; each board can set its own (focus in inc/board.php) */
 .tier-media .bb-logo {
   inset: auto;
-  top: 47%;
+  top: 50%; /* the tagline on the dark sand, below the waves, as in the brand book */
   left: 50%;
   width: 54%;
   max-width: 460px;
@@ -413,11 +412,16 @@ section.tabs.new.tiers { pointer-events: auto; }
 @container svc (max-aspect-ratio: 1 / 1) {
   .tier-media .bb-logo { top: 40%; }
 }
-/* a tier with boards splits the width evenly: the board needs less width
-   than the photos did, and the card beside it gets room so its rows don't
-   stack into a tall column */
-@media (min-width: 1100px) {
-  .tier.has-boards { grid-template-columns: 1fr 1fr; }
+/* the board keeps the height of the other tiers' images and stays in view
+   (below the fixed nav) while the longer card beside it scrolls past */
+@media (min-width: 800px) {
+  .tier-media.tier-boards {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    min-height: 0;
+    height: min(clamp(680px, 40vw, 1000px), 100vh - 130px);
+  }
 }
 /* phones: the board is small, so the logo takes more of the photo */
 @container svc (max-width: 480px) {
