@@ -6,8 +6,10 @@
      for visitors who ask for reduced motion. Swipe changes them on phones.
      Only the image on show and the next one are downloaded (phones on mobile
      data), in the size the screen needs (srcset in images/tiers/).
-   - A slide can be a video (Experience): it plays while on screen and the
-     next slide comes when it ends; only loaded when it is next in line.
+   - A slide can be a video: it plays while on screen and the next slide
+     comes when it ends; only loaded when it is next in line.
+   - Experience (data-tier-manual) doesn't rotate: opening a service row
+     shows its image or video, which loops.
    - Services with a description open like a dropdown (one at a time); a row
      with data-media="…" brings up the slide with the same data-media.
    - Launch (data-tier-random="12") shows random images from the
@@ -72,6 +74,8 @@
   document.querySelectorAll('[data-tier-slider]').forEach(function (slider) {
     var slides = slider.querySelectorAll('.tier-slides > figure');
     var i = 0, timer = null, visible = false, held = false;
+    // data-tier-manual: nothing moves on its own, the service rows choose
+    var manual = slider.hasAttribute('data-tier-manual');
     if (!slides.length || (slides.length < 2 && !slides[0].querySelector('video'))) return;
 
     function video(n) { return slides[n].querySelector('video'); }
@@ -122,7 +126,7 @@
         else v.pause();
         return;
       }
-      if (!still && visible && !held) timer = setInterval(function () { go(i + 1); }, DELAY);
+      if (!manual && !still && visible && !held) timer = setInterval(function () { go(i + 1); }, DELAY);
     }
     function hold(on) { held = on; run(); }
 
@@ -130,6 +134,7 @@
       var v = fig.querySelector('video');
       if (!v) return;
       if (still) v.controls = true; // reduced motion: no autoplay, play on request
+      if (manual || slides.length < 2) v.loop = true;
       v.addEventListener('ended', function () {
         if (n !== i) return;
         if (held || slides.length < 2) { v.currentTime = 0; run(); }
@@ -169,7 +174,7 @@
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
     }, { passive: true });
     slider.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
+      if (x0 === null || manual) return;
       var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? i + 1 : i - 1); run(); }
       x0 = null;
