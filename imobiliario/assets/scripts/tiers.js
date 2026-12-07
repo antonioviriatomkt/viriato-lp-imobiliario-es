@@ -259,6 +259,17 @@
     });
   });
 
+  // Growth's stage sizes its content from the slot (--cw/--ch, landing.css)
+  document.querySelectorAll('.growth-media').forEach(function (box) {
+    function measure() {
+      box.style.setProperty('--cw', box.clientWidth + 'px');
+      box.style.setProperty('--ch', box.clientHeight + 'px');
+    }
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(box);
+    else window.addEventListener('resize', measure);
+  });
+
   var select = document.getElementById('services');
   document.querySelectorAll('.tier-cta[data-pack]').forEach(function (a) {
     a.addEventListener('click', function () {

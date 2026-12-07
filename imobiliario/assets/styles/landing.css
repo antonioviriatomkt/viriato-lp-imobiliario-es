@@ -344,9 +344,10 @@ section.tabs.new.tiers { pointer-events: auto; }
 }
 
 /* Growth — Serralves Garden (VA Properties): what each service row picks.
-   Full-height slot like Launch (portrait formats fit it); the stage sizes its
-   content to the slot with container units. */
-.growth-media { container-type: size; }
+   Full-height slot like Launch (portrait formats fit it). The content is sized
+   from the slot's width and height (--cw, --ch), measured by tiers.js:
+   container query units came out as 0 in some browsers here. */
+.growth-media { --cw: 784px; --ch: 680px; }
 .tier-slides figure.stage {
   background: radial-gradient(120% 85% at 50% 35%, #2b1d1a 0%, #070d18 72%);
 }
@@ -366,15 +367,15 @@ section.tabs.new.tiers { pointer-events: auto; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
 }
 .tier-media .stage-ads .ad-story {
-  width: min(36cqi, 70cqh * 9 / 16);
+  width: min(var(--cw) * .36, var(--ch) * .70 * 9 / 16);
   border: 6px solid #0b0f17;
   border-radius: 26px;
   transform: translateX(14%) rotate(-3deg);
 }
 .tier-media .stage-ads .ad-feed {
   position: relative;
-  width: min(44cqi, 62cqh * 4 / 5);
-  margin-top: 12cqh;
+  width: min(var(--cw) * .44, var(--ch) * .62 * 4 / 5);
+  margin-top: calc(var(--ch) * .12);
   transform: translateX(-10%) rotate(2deg);
 }
 .tier-slides figure.stage .stage-ads img { transition: transform .8s cubic-bezier(.22, .61, .36, 1); }
@@ -384,7 +385,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 /* social: a carousel post that swipes on its own (CSS only) */
 .stage-post { flex-direction: column; gap: 16px; }
 .post-card {
-  width: min(64cqi, 70cqh * 4 / 5);
+  width: min(var(--cw) * .64, var(--ch) * .70 * 4 / 5);
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 14px;
