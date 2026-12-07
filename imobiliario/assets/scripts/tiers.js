@@ -11,12 +11,14 @@
    - Experience (data-tier-manual) doesn't rotate: opening a service row
      shows its image or video, which loops.
    - Services with a description open like a dropdown (one at a time); a row
-     with data-media="…" brings up the slide with the same data-media.
-     Growth's rows have no description: they are buttons (li.has-media) that
-     only pick the slide.
+     with data-media="…" brings up the slide with the same data-media
+     (Experience and Growth). Rows without a description can instead be
+     buttons (li.has-media) that only pick the slide.
    - Launch (data-tier-random="12") shows random images from the
      developments' galleries (window.GALERIAS, galeria.js), a new mix on every
      visit; the slides in the HTML are only the fallback without JS.
+   - Experience and Growth on phones (data-media-in-slot): the media opens
+     inside the service row that shows it, not above the card.
    - "Pedir proposta …" preselects the pack in the contact form. */
 (function () {
   var DELAY = 5000;
@@ -225,9 +227,63 @@
     anim.oncancel = function () { if (d._anim === anim) d._anim = null; d.style.overflow = ''; };
   }
 
+  // Experience and Growth on phones (data-media-in-slot): the images and
+  // videos open inside the service row that shows them, below its text and
+  // above the next row, rather than above the card, where a visitor who
+  // opened a lower row wouldn't scroll back up to see them. Follows the
+  // width as it changes (a resized window, a turned tablet).
+  var small = window.matchMedia ? matchMedia('(max-width: 799px)') : null;
+  function isSmall() { return !!(small && small.matches); }
+
+  // moving the media out of a row above the one tapped would pull that row
+  // up under the finger: scroll by the same amount so it stays put
+  function keepPlace(el, change) {
+    var top = el.getBoundingClientRect().top;
+    change();
+    var dy = el.getBoundingClientRect().top - top;
+    if (dy) window.scrollBy({ top: dy, behavior: 'instant' }); // the page has smooth scrolling
+  }
+  function above(a, b) { return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); }
+
+  // where the media goes on phones: Growth's chosen row; in Experience the
+  // open row, or else (hidden, closed) the first row with media
+  var slotTiers = [];
+  document.querySelectorAll('.tier[data-media-in-slot]').forEach(function (tier) {
+    var media = tier.querySelector('.tier-media'), list = tier.querySelector('.tier-services');
+    if (media && list) slotTiers.push({ tier: tier, media: media, list: list, home: media.parentElement, next: media.nextSibling });
+  });
+  function slotOf(tier) {
+    for (var k = 0; k < slotTiers.length; k++) if (slotTiers[k].tier === tier) return slotTiers[k];
+    return null;
+  }
+  function slotFor(t) {
+    return t.list.querySelector('li.has-media.is-active')
+      || t.list.querySelector('li[data-media].is-open > details')
+      || t.list.querySelector('li[data-media] > details')
+      || t.list.querySelector('li.has-media');
+  }
+  function placeAll() {
+    slotTiers.forEach(function (t) {
+      if (isSmall()) {
+        var to = slotFor(t);
+        if (to && t.media.parentElement !== to) to.appendChild(t.media);
+      } else {
+        if (t.media.parentElement !== t.home) t.home.insertBefore(t.media, t.next);
+        // Growth closed on a phone, then widened: the row of what shows is chosen again
+        var rows = Array.prototype.slice.call(t.list.querySelectorAll('li.has-media'));
+        if (rows.length && !t.list.querySelector('li.has-media.is-active')) {
+          var cur = t.media.querySelector('.tier-slides > figure.active');
+          var key = cur && cur.getAttribute('data-media');
+          setActive(rows, rows.filter(function (o) { return o.getAttribute('data-media') === key; })[0] || null);
+        }
+      }
+    });
+  }
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
     var tier = list.closest('.tier');
     var slider = tier && tier.querySelector('[data-tier-slider]');
+    var slot = slotOf(tier);
     var items = Array.prototype.slice.call(list.querySelectorAll('details'));
     items.forEach(function (d) {
       d._open = d.open;
@@ -235,8 +291,15 @@
       d.querySelector('summary').addEventListener('click', function (e) {
         e.preventDefault(); // the native toggle has no motion
         var open = !d._open;
-        if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
         var key = d.parentElement.getAttribute('data-media');
+        if (open && slot && key && isSmall()) {
+          // rows above close at once (and the page keeps its place); rows
+          // below still close smoothly
+          keepPlace(d, function () {
+            items.forEach(function (o) { if (o !== d) setOpen(o, false, !above(o, d)); });
+            d.appendChild(slot.media);
+          });
+        } else if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
         if (open && key && slider && slider._show) slider._show(key);
         setOpen(d, open, true);
       });
@@ -244,22 +307,59 @@
   });
 
   // Growth: rows without a description (li.has-media > button) pick what
-  // shows beside them; the chosen one stays highlighted
+  // shows beside them; the chosen one stays open. On phones the media opens
+  // below the row, and the row opens and closes like Experience's (one at a
+  // time; tapping the open one closes it).
+  function setActive(rows, li) {
+    rows.forEach(function (o) {
+      o.classList.toggle('is-active', o === li);
+      o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
+    });
+  }
+  // slide an element's height from what it was before change() to after
+  function slide(el, from) {
+    var to = el.offsetHeight;
+    if (still || !el.animate || from === to) return;
+    el.style.overflow = 'hidden';
+    var a = el.animate({ height: [from + 'px', to + 'px'] },
+      { duration: to > from ? 420 : 320, easing: EASE });
+    a.onfinish = a.oncancel = function () { el.style.overflow = ''; };
+  }
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
     var rows = Array.prototype.slice.call(list.querySelectorAll('li.has-media'));
     if (!rows.length) return;
     var tier = list.closest('.tier');
     var slider = tier && tier.querySelector('[data-tier-slider]');
+    var slot = slotOf(tier);
     rows.forEach(function (li) {
-      li.querySelector('button').addEventListener('click', function () {
-        rows.forEach(function (o) {
-          o.classList.toggle('is-active', o === li);
-          o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
-        });
+      li.querySelector('button').addEventListener('click', function (e) {
+        // main.js has a document-wide handler for "li button" that slides
+        // down and scrolls to the div after the button: here, the media
+        e.stopPropagation();
+        if (!slot || !isSmall()) {
+          setActive(rows, li);
+          if (slider && slider._show) slider._show(li.getAttribute('data-media'));
+          return;
+        }
+        var prev = list.querySelector('li.has-media.is-active');
+        var h = li.offsetHeight, hp = prev && prev.offsetHeight;
+        if (prev === li) { setActive(rows, null); slide(li, h); return; } // close
         if (slider && slider._show) slider._show(li.getAttribute('data-media'));
+        // a row above closes at once and the page keeps its place; a row
+        // below closes smoothly
+        keepPlace(li, function () { setActive(rows, li); li.appendChild(slot.media); });
+        slide(li, h);
+        if (prev && !above(prev, li)) slide(prev, hp);
       });
     });
   });
+
+  placeAll();
+  if (small) {
+    if (small.addEventListener) small.addEventListener('change', placeAll);
+    else if (small.addListener) small.addListener(placeAll);
+  }
 
   // Growth's stage sizes its content from the slot (--cw/--ch, landing.css)
   document.querySelectorAll('.growth-media').forEach(function (box) {
