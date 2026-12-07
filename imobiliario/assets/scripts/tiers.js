@@ -267,7 +267,16 @@
       if (isSmall()) {
         var to = slotFor(t);
         if (to && t.media.parentElement !== to) to.appendChild(t.media);
-      } else if (t.media.parentElement !== t.home) t.home.insertBefore(t.media, t.next);
+      } else {
+        if (t.media.parentElement !== t.home) t.home.insertBefore(t.media, t.next);
+        // Growth closed on a phone, then widened: the row of what shows is chosen again
+        var rows = Array.prototype.slice.call(t.list.querySelectorAll('li.has-media'));
+        if (rows.length && !t.list.querySelector('li.has-media.is-active')) {
+          var cur = t.media.querySelector('.tier-slides > figure.active');
+          var key = cur && cur.getAttribute('data-media');
+          setActive(rows, rows.filter(function (o) { return o.getAttribute('data-media') === key; })[0] || null);
+        }
+      }
     });
   }
 
@@ -298,7 +307,25 @@
   });
 
   // Growth: rows without a description (li.has-media > button) pick what
-  // shows beside them (phones: below them); the chosen one stays open
+  // shows beside them; the chosen one stays open. On phones the media opens
+  // below the row, and the row opens and closes like Experience's (one at a
+  // time; tapping the open one closes it).
+  function setActive(rows, li) {
+    rows.forEach(function (o) {
+      o.classList.toggle('is-active', o === li);
+      o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
+    });
+  }
+  // slide an element's height from what it was before change() to after
+  function slide(el, from) {
+    var to = el.offsetHeight;
+    if (still || !el.animate || from === to) return;
+    el.style.overflow = 'hidden';
+    var a = el.animate({ height: [from + 'px', to + 'px'] },
+      { duration: to > from ? 420 : 320, easing: EASE });
+    a.onfinish = a.oncancel = function () { el.style.overflow = ''; };
+  }
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
     var rows = Array.prototype.slice.call(list.querySelectorAll('li.has-media'));
     if (!rows.length) return;
@@ -310,14 +337,20 @@
         // main.js has a document-wide handler for "li button" that slides
         // down and scrolls to the div after the button: here, the media
         e.stopPropagation();
-        rows.forEach(function (o) {
-          o.classList.toggle('is-active', o === li);
-          o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
-        });
-        if (slot && isSmall() && slot.media.parentElement !== li) {
-          keepPlace(li, function () { li.appendChild(slot.media); });
+        if (!slot || !isSmall()) {
+          setActive(rows, li);
+          if (slider && slider._show) slider._show(li.getAttribute('data-media'));
+          return;
         }
+        var prev = list.querySelector('li.has-media.is-active');
+        var h = li.offsetHeight, hp = prev && prev.offsetHeight;
+        if (prev === li) { setActive(rows, null); slide(li, h); return; } // close
         if (slider && slider._show) slider._show(li.getAttribute('data-media'));
+        // a row above closes at once and the page keeps its place; a row
+        // below closes smoothly
+        keepPlace(li, function () { setActive(rows, li); li.appendChild(slot.media); });
+        slide(li, h);
+        if (prev && !above(prev, li)) slide(prev, hp);
       });
     });
   });

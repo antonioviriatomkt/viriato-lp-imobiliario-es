@@ -462,6 +462,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   .tier-services li.has-media button { border-bottom: 1px solid rgba(var(--c--2), 0); }
   .tier-services li.has-media.is-active button { border-bottom-color: rgba(var(--c--2), .15); }
   .tier-services li.has-media > .tier-media { margin-top: 14px; }
+  .tier-services li.has-media:not(.is-active) > .tier-media { display: none; } /* closed */
 }
 @media (prefers-reduced-motion: reduce) {
   .post-track, .post-dots i { animation: none; }
