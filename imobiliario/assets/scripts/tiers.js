@@ -7,10 +7,64 @@
      Only the image on show and the next one are downloaded (phones on mobile
      data), in the size the screen needs (srcset in images/tiers/).
    - Services with a description open like a dropdown (one at a time).
+   - Launch (data-tier-random="12") shows random images from the
+     developments' galleries (window.GALERIAS, galeria.js), a new mix on every
+     visit; the slides in the HTML are only the fallback without JS.
    - "Pedir proposta …" preselects the pack in the contact form. */
 (function () {
   var DELAY = 5000;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function shuffle(a) {
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // n random images, taken in turns from each development (in random order)
+  // so two images of the same one never follow each other
+  function randomSlides(slider) {
+    var g = window.GALERIAS, n = parseInt(slider.getAttribute('data-tier-random'), 10) || 12;
+    var box = slider.querySelector('.tier-slides');
+    if (!g || !box) return;
+    var decks = shuffle(Object.keys(g)).map(function (key) {
+      return { p: g[key], imgs: shuffle(g[key].images.slice()) };
+    });
+    var picks = [];
+    for (var round = 0; picks.length < n; round++) {
+      var added = false;
+      decks.forEach(function (d) {
+        if (picks.length < n && d.imgs[round]) { picks.push({ p: d.p, src: d.imgs[round] }); added = true; }
+      });
+      if (!added) break;
+    }
+    if (picks.length < 2) return;
+    box.innerHTML = '';
+    picks.forEach(function (s, k) {
+      var fig = document.createElement('figure');
+      fig.setAttribute('aria-roledescription', 'slide');
+      fig.setAttribute('aria-label', (k + 1) + ' de ' + picks.length);
+      if (k === 0) fig.className = 'active'; else fig.setAttribute('aria-hidden', 'true');
+      var img = document.createElement('img');
+      img.alt = s.p.title;
+      img.decoding = 'async';
+      img.loading = 'lazy';
+      if (k === 0) img.src = s.src; else img.dataset.src = s.src;
+      var cap = document.createElement('figcaption');
+      var p = document.createElement('p');
+      p.className = 'tier-proj';
+      p.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="sep" aria-hidden="true">•</span><small></small>';
+      p.insertBefore(document.createTextNode(s.p.title), p.querySelector('.sep'));
+      p.querySelector('small').textContent = s.p.promotor || '';
+      if (!s.p.promotor) p.removeChild(p.querySelector('.sep'));
+      cap.appendChild(p);
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      box.appendChild(fig);
+    });
+  }
+  document.querySelectorAll('[data-tier-random]').forEach(randomSlides);
 
   document.querySelectorAll('[data-tier-slider]').forEach(function (slider) {
     var slides = slider.querySelectorAll('.tier-slides > figure');
@@ -22,7 +76,7 @@
     function load(n) {
       var img = slides[(n + slides.length) % slides.length].querySelector('img');
       if (!img || !img.dataset.src) return;
-      img.srcset = img.dataset.srcset;
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
       img.loading = 'eager';
       img.removeAttribute('data-srcset');

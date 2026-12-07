@@ -42,9 +42,9 @@ tools/
 | `assets/styles/landing.css` | alterações da landing (hero, Thinking 360° Launch/Experience/Growth) por cima do `mainnew.css` |
 | `assets/styles/fonts.css` + `assets/fonts/indivisible/` | Indivisible (Thin, Regular, Bold) — substitui a DM Sans de produção. O peso 300 usa a Regular: a Thin é demasiado fina em texto corrido |
 | `assets/scripts/` | `main.js`, `forms.js`, `cookies.js`, jQuery, e os da landing (abaixo) |
-| `assets/scripts/tiers.js` | Thinking 360°: imagens de cada pack que mudam sozinhas (5 s, param com o rato por cima; deslizar no telemóvel) e "Pedir proposta …", que pré-seleciona o pack no formulário. Só descarrega a imagem visível e a seguinte |
+| `assets/scripts/tiers.js` | Thinking 360°: imagens de cada pack que mudam sozinhas (5 s, param com o rato por cima; deslizar no telemóvel). No Launch, 12 imagens ao acaso das galerias dos empreendimentos (as do `galeria.js`), diferentes em cada visita e "Pedir proposta …", que pré-seleciona o pack no formulário. Só descarrega a imagem visível e a seguinte |
 | `assets/scripts/projetos.js` | Projetos Selecionados: arrastar com o dedo para mudar de projeto (telemóvel e tablet). Usa o slider do `main.js` |
-| `assets/scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As listas vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`); Evergreen Village vem de cópias leves em `assets/images/galerias/egv/` |
+| `assets/scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As mesmas listas (`window.GALERIAS`, com o promotor) alimentam o slideshow do Launch. As listas vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`); Evergreen Village vem de cópias leves em `assets/images/galerias/egv/` |
 | `assets/images/tiers/` | Imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`). Ao trocar uma imagem, gerar as mesmas larguras |
 | `assets/cookies-pt.html` | o banner de cookies que o `cookies.js` vai buscar |
 

@@ -114,7 +114,9 @@ require __DIR__ . '/inc/nav.php';
         </header>
         <div class="tiers-list">
         <article class="tier tier-card media-left" id="launch">
-            <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Launch">
+            <!-- data-tier-random: tiers.js swaps these for random images from the
+                 developments' galleries (galeria.js); these five stay without JS -->
+            <div class="tier-media tier-slider" data-tier-slider data-tier-random="12" aria-roledescription="carrossel" aria-label="Imagens Launch">
                 <div class="tier-slides">
                     <figure class="active" aria-roledescription="slide" aria-label="1 de 5">
                         <img src="assets/images/tiers/villa-heaven-1080.webp" srcset="assets/images/tiers/villa-heaven-640.webp 640w, assets/images/tiers/villa-heaven-1080.webp 1080w, assets/images/tiers/villa-heaven-1600.webp 1600w, assets/images/tiers/villa-heaven-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Heaven" loading="lazy" decoding="async">
