@@ -424,7 +424,8 @@ section.tabs.new.tiers { pointer-events: auto; }
 .tier-slides figure:not(.active) .post-dots i { animation-play-state: paused; }
 
 /* Growth rows (li.has-media > button): they pick the media; the chosen one
-   looks like an open row */
+   looks like an open row (as in Experience). Arrow towards the media beside
+   them; on phones, where the media opens below, a "+" like Experience's. */
 .tier-services li.has-media { display: block; padding: 0; }
 .tier-services li.has-media button {
   all: unset;
@@ -437,19 +438,24 @@ section.tabs.new.tiers { pointer-events: auto; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.tier-services li.has-media button > span { flex: 1; }
+.tier-services li.has-media button > span { flex: 1; line-height: max(20px, 1em); }
 .tier-services li.has-media button:focus-visible { outline: 2px solid #a2e5eb; outline-offset: 2px; border-radius: 10px; }
 .tier-services li.has-media .tog { opacity: .5; }
+.tier-services li.has-media .tog-plus { display: none; }
 .tier-services li.has-media.is-active {
-  background-color: rgba(var(--c--1), .75);
-  border-color: rgba(var(--c--2), .9);
-  box-shadow: 0 0 24px rgba(var(--c--2), .18);
+  border-radius: 25px;
+  background-color: rgba(var(--c--1), .5);
+  border-color: rgba(var(--c--2), .05);
 }
 .tier-services li.has-media.is-active .tog { opacity: 1; }
 @media (max-width: 799px) {
   .growth-media { aspect-ratio: 4 / 5; }
-  /* phones: the media opens below the chosen row, so the arrow points down */
-  .tier-services li.has-media .tog { transform: rotate(-90deg); }
+  .tier-services li.has-media .tog-arrow { display: none; }
+  .tier-services li.has-media .tog-plus { display: block; opacity: 1; }
+  .tier-services li.has-media.is-active .tog-plus { opacity: 0; }
+  .tier-services li.has-media button { border-bottom: 1px solid rgba(var(--c--2), 0); }
+  .tier-services li.has-media.is-active button { border-bottom-color: rgba(var(--c--2), .15); }
+  .tier-services li.has-media > .tier-media { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .post-track, .post-dots i { animation: none; }
