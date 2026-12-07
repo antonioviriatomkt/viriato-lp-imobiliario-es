@@ -330,6 +330,12 @@ section.tabs.new.tiers { pointer-events: auto; }
   .tier[data-media-in-slot] > .tier-media { display: none; }
   .tier-services details > .tier-media,
   .tier-services li.has-media > .tier-media { margin: 0 14px 14px; border-radius: 14px; }
+  /* there, no caption (the row above already names it), nor the shade
+     under it; Growth's content takes the room it kept for the caption */
+  .tier-services .tier-media figcaption,
+  .tier-services .tier-slides figure::after { display: none; }
+  .tier-services .stage-ads,
+  .tier-services .stage-post { bottom: 0; }
 }
 /* Experience shows 16:9 videos: the slot takes their shape at every size (no
    bars, no cropping). From tablet up it stays beside the services card,
