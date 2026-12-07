@@ -6,7 +6,10 @@
      for visitors who ask for reduced motion. Swipe changes them on phones.
      Only the image on show and the next one are downloaded (phones on mobile
      data), in the size the screen needs (srcset in images/tiers/).
-   - Services with a description open like a dropdown (one at a time).
+   - A slide can be a video (Experience): it plays while on screen and the
+     next slide comes when it ends; only loaded when it is next in line.
+   - Services with a description open like a dropdown (one at a time); a row
+     with data-media="…" brings up the slide with the same data-media.
    - Launch (data-tier-random="12") shows random images from the
      developments' galleries (window.GALERIAS, galeria.js), a new mix on every
      visit; the slides in the HTML are only the fallback without JS.
@@ -69,12 +72,27 @@
   document.querySelectorAll('[data-tier-slider]').forEach(function (slider) {
     var slides = slider.querySelectorAll('.tier-slides > figure');
     var i = 0, timer = null, visible = false, held = false;
-    if (slides.length < 2) return;
+    if (!slides.length || (slides.length < 2 && !slides[0].querySelector('video'))) return;
 
-    // hidden slides carry their image in data-src/data-srcset: it is only
-    // downloaded once that slide is next in line
+    function video(n) { return slides[n].querySelector('video'); }
+
+    // hidden slides carry their image in data-src/data-srcset (videos: on
+    // their <source>s): it is only downloaded once that slide is next in line
     function load(n) {
-      var img = slides[(n + slides.length) % slides.length].querySelector('img');
+      var fig = slides[(n + slides.length) % slides.length];
+      var v = fig.querySelector('video');
+      if (v) {
+        if (v._loaded) return;
+        v._loaded = true;
+        v.querySelectorAll('source[data-src]').forEach(function (src) {
+          src.src = src.dataset.src;
+          src.removeAttribute('data-src');
+        });
+        v.preload = 'auto';
+        v.load();
+        return;
+      }
+      var img = fig.querySelector('img');
       if (!img || !img.dataset.src) return;
       if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
@@ -83,28 +101,61 @@
       img.removeAttribute('data-src');
     }
     function go(n) {
+      var v = video(i);
+      if (v) v.pause();
       slides[i].classList.remove('active');
       slides[i].setAttribute('aria-hidden', 'true');
       i = (n + slides.length) % slides.length;
       slides[i].classList.add('active');
       slides[i].removeAttribute('aria-hidden');
+      v = video(i);
+      if (v) { load(i); try { v.currentTime = 0; } catch (e) {} }
       load(i + 1);
     }
+    // a video plays to the end and then hands over (or starts again while
+    // the mouse is over it); images stay DELAY each
     function run() {
       clearInterval(timer); timer = null;
+      var v = video(i);
+      if (v) {
+        if (!still && visible) { load(i); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+        return;
+      }
       if (!still && visible && !held) timer = setInterval(function () { go(i + 1); }, DELAY);
     }
     function hold(on) { held = on; run(); }
 
+    slides.forEach(function (fig, n) {
+      var v = fig.querySelector('video');
+      if (!v) return;
+      if (still) v.controls = true; // reduced motion: no autoplay, play on request
+      v.addEventListener('ended', function () {
+        if (n !== i) return;
+        if (held || slides.length < 2) { v.currentTime = 0; run(); }
+        else { go(i + 1); run(); }
+      });
+    });
+
+    // opening a service row shows its image or video (data-media)
+    slider._show = function (key) {
+      for (var k = 0; k < slides.length; k++) {
+        if (slides[k].getAttribute('data-media') === key) {
+          if (k !== i) { go(k); run(); }
+          return;
+        }
+      }
+    };
+
     // only rotate while on screen; fetch the next image once it is close
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) load(i + 1);
+        if (entries[0].isIntersecting) { load(i); load(i + 1); }
       }, { rootMargin: '400px 0px' }).observe(slider);
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting; run();
       }, { threshold: 0.3 }).observe(slider);
-    } else { load(i + 1); visible = true; run(); }
+    } else { load(i); load(i + 1); visible = true; run(); }
 
     // pause while the mouse is over the images (not the card: reading it
     // shouldn't stop them). Mouse only: a tap would otherwise "enter" and
@@ -166,6 +217,8 @@
   }
 
   document.querySelectorAll('.tier-services').forEach(function (list) {
+    var tier = list.closest('.tier');
+    var slider = tier && tier.querySelector('[data-tier-slider]');
     var items = Array.prototype.slice.call(list.querySelectorAll('details'));
     items.forEach(function (d) {
       d._open = d.open;
@@ -174,6 +227,8 @@
         e.preventDefault(); // the native toggle has no motion
         var open = !d._open;
         if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
+        var key = d.parentElement.getAttribute('data-media');
+        if (open && key && slider && slider._show) slider._show(key);
         setOpen(d, open, true);
       });
     });

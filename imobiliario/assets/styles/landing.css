@@ -233,7 +233,8 @@ section.tabs.new.tiers { pointer-events: auto; }
   overflow: hidden;
   background: #070d18;
 }
-.tier-media img {
+.tier-media img,
+.tier-media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -256,6 +257,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 }
 .tier-slides figure img { transform: scale(1.04); transition: transform 6s ease; }
 .tier-slides figure.active img { transform: scale(1); }
+.tier-media video { display: block; }
 .tier-slides figure::after {
   content: "";
   position: absolute;

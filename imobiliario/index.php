@@ -184,13 +184,18 @@ require __DIR__ . '/inc/nav.php';
         <article class="tier tier-card media-right" id="experience">
             <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Experience">
                 <div class="tier-slides">
-                    <figure class="active" aria-roledescription="slide" aria-label="1 de 2">
-                        <img src="assets/images/tiers/villa-heaven-vshow-1080.webp" srcset="assets/images/tiers/villa-heaven-vshow-640.webp 640w, assets/images/tiers/villa-heaven-vshow-1080.webp 1080w, assets/images/tiers/villa-heaven-vshow-1600.webp 1600w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Heaven" loading="lazy" decoding="async">
+                    <figure class="active" aria-roledescription="slide" aria-label="1 de 2" data-media="vshow">
+                        <!-- tiers.js sets the sources when the video is close, plays it
+                             while on screen and moves on when it ends -->
+                        <video muted playsinline preload="none" poster="assets/video/vshow.webp" aria-label="V-SHOW® — visita virtual 3D">
+                            <source data-src="assets/video/vshow-720.mp4" media="(max-width: 799px)" type="video/mp4">
+                            <source data-src="assets/video/vshow-1080.mp4" type="video/mp4">
+                        </video>
                         <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Villa Heaven<span class="sep" aria-hidden="true">•</span><small>V-SHOW®</small></p>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>V-SHOW®<span class="sep" aria-hidden="true">•</span><small>Visita virtual 3D</small></p>
                         </figcaption>
                     </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="2 de 2" aria-hidden="true">
+                    <figure class="" aria-roledescription="slide" aria-label="2 de 2" aria-hidden="true" data-media="app">
                         <img data-src="assets/images/tiers/aplicacao-vendas-1080.webp" data-srcset="assets/images/tiers/aplicacao-vendas-640.webp 640w, assets/images/tiers/aplicacao-vendas-1080.webp 1080w, assets/images/tiers/aplicacao-vendas-1544.webp 1544w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Aplicação de vendas" loading="lazy" decoding="async">
                         <figcaption>
                             <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Aplicação de vendas<span class="sep" aria-hidden="true">•</span><small>Disponibilidade e preços</small></p>
@@ -202,19 +207,19 @@ require __DIR__ . '/inc/nav.php';
                 <h4>Experience</h4>
                 <p>Os compradores não deviam ter de imaginar o seu projeto. Deviam poder explorá-lo. Uma plataforma de vendas interativa reúne plantas, imagens 3D e disponibilidades em tempo real num único espaço interativo, onde o interesse se transforma em convicção.</p>
                 <ul class="tier-services">
-                    <li class="has-more is-open">
+                    <li class="has-more is-open" data-media="vshow">
                         <details open>
                             <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="m443.85-187.92-197.7-114.23q-17.07-9.85-26.61-26.31T210-364.62v-228.46q0-19.69 9.54-36.15 9.54-16.46 26.61-26.31l197.7-114.23q17.07-9.84 36.15-9.84t36.15 9.84l197.7 114.23q17.07 9.85 26.61 26.31t9.54 36.15v228.46q0 19.7-9.54 36.16-9.54 16.46-26.61 26.31l-197.7 114.23q-17.07 9.84-36.15 9.84t-36.15-9.84Zm6.15-65.46V-462L270-565.39v200.77q0 3.08 1.54 5.77 1.54 2.7 4.61 4.62L450-253.38Zm60 0 173.85-100.85q3.07-1.92 4.61-4.62 1.54-2.69 1.54-5.77v-200.77L510-462v208.62ZM100-680v-107.69q0-29.92 21.19-51.12Q142.39-860 172.31-860H280v60H172.31q-5.39 0-8.85 3.46t-3.46 8.85V-680h-60Zm180 580H172.31q-29.92 0-51.12-21.19Q100-142.39 100-172.31V-280h60v107.69q0 5.39 3.46 8.85t8.85 3.46H280v60Zm400 0v-60h107.69q5.39 0 8.85-3.46t3.46-8.85V-280h60v107.69q0 29.92-21.19 51.12Q817.61-100 787.69-100H680Zm120-580v-107.69q0-5.39-3.46-8.85t-8.85-3.46H680v-60h107.69q29.92 0 51.12 21.19Q860-817.61 860-787.69V-680h-60ZM480-513.69l178.77-104.16-172.62-99.46q-3.07-1.92-6.15-1.92-3.08 0-6.15 1.92l-172.62 99.46L480-513.69Zm0 33.07Zm0-33.07ZM510-462Zm-60 0Z"/></svg><span>V-SHOW® · Visita virtual 3D</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
                             <p>Uma visita virtual guiada por pontos de interação, para cada tipologia. Imagens 3D esféricas em alta resolução, análise de tráfego e integração com CRM.</p>
                         </details>
                     </li>
-                    <li class="has-more">
+                    <li class="has-more" data-media="app">
                         <details>
                             <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M292.31-60q-29.92 0-51.12-21.19Q220-102.39 220-132.31v-695.38Q220-858 241-879q21-21 51.31-21h376.92q29.92 0 51.11 21.19 21.2 21.2 21.2 51.12v126.31q16.46 4.3 27.46 17.19 11 12.88 11 29.96v75.38q0 17.08-11 29.97-11 12.88-27.46 17.19v399.38q0 29.92-21.2 51.12Q699.15-60 669.23-60H292.31Zm0-60h376.92q5.38 0 8.85-3.46 3.46-3.46 3.46-8.85v-695.38q0-5.39-3.46-8.85-3.47-3.46-8.85-3.46H292.31q-5.39 0-8.85 3.46t-3.46 8.85v695.38q0 5.39 3.46 8.85t8.85 3.46ZM280-120v-720 720Zm226-604q10.15-10.15 10.15-25.23T506-774.46q-10.15-10.15-25.23-10.15t-25.23 10.15q-10.15 10.15-10.15 25.23T455.54-724q10.15 10.15 25.23 10.15T506-724Z"/></svg><span>App interativa 3D</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
                             <p>Um gémeo digital do empreendimento, para percorrer em voo, com interface e imagem de marca personalizáveis e integração com CRM.</p>
                         </details>
                     </li>
-                    <li class="has-more">
+                    <li class="has-more" data-media="mkt">
                         <details>
                             <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M684.62-604.62h70.76v-70.76h-70.76v70.76Zm0 160h70.76v-70.76h-70.76v70.76Zm0 160h70.76v-70.76h-70.76v70.76ZM660-140v-60h180v-560H467.69v71.77l-60-43.38V-820H900v680H660Zm-600 0v-370l260-185.38L580-510v370H365.39v-190h-90.78v190H60Zm60-60h94.62v-190h210.76v190H520v-280L320-621.23 120-480v280Zm540-350ZM425.38-200v-190H214.62v190-190h210.76v190Z"/></svg><span>Marketing Suite</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
                             <p>Um espaço com a sua marca que reúne todas as brochuras, renders e materiais de venda, de um projeto ou de todo o seu portefólio.</p>
