@@ -347,11 +347,8 @@ section.tabs.new.tiers { pointer-events: auto; }
    Full-height slot like Launch (portrait formats fit it). The content is sized
    from the slot's width and height (--cw, --ch), measured by tiers.js:
    container query units came out as 0 in some browsers here. */
-.growth-media { --cw: 784px; --ch: 680px; }
-.tier-slides figure.stage {
-  background: radial-gradient(120% 85% at 50% 35%, #2b1d1a 0%, #070d18 72%);
-}
-.tier-slides figure.stage::after { inset: 82% 0 0; }
+.growth-media { --cw: 784px; --ch: 680px; background: none; }
+.tier-slides figure.stage::after { content: none; } /* no box: the ads float on the page */
 .tier-media .stage img { position: static; width: 100%; height: auto; transform: none; transition: none; }
 .stage-ads, .stage-post {
   position: absolute;
@@ -360,7 +357,7 @@ section.tabs.new.tiers { pointer-events: auto; }
   align-items: center;
   justify-content: center;
 }
-/* ads: the story in a phone-like frame behind, the feed ad in front */
+/* ads: the story behind, the feed ad in front */
 .tier-media .stage-ads img {
   display: block;
   border-radius: 18px;
@@ -368,8 +365,6 @@ section.tabs.new.tiers { pointer-events: auto; }
 }
 .tier-media .stage-ads .ad-story {
   width: min(var(--cw) * .36, var(--ch) * .70 * 9 / 16);
-  border: 6px solid #0b0f17;
-  border-radius: 26px;
   transform: translateX(14%) rotate(-3deg);
 }
 .tier-media .stage-ads .ad-feed {

@@ -88,9 +88,11 @@
       var fig = slides[(n + slides.length) % slides.length];
       // every image of the slide (a slide can hold several: Growth)
       fig.querySelectorAll('img[data-src]').forEach(function (img) {
+        // eager before the src: Safari otherwise keeps it waiting as lazy
+        // (images out of view in a moving track never start)
+        img.loading = 'eager';
         if (img.dataset.srcset) img.srcset = img.dataset.srcset;
         img.src = img.dataset.src;
-        img.loading = 'eager';
         img.removeAttribute('data-srcset');
         img.removeAttribute('data-src');
       });

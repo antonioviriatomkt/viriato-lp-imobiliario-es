@@ -267,13 +267,13 @@ require __DIR__ . '/inc/nav.php';
                                 <!-- a carousel post: the slides join into one image, so it scrolls
                                      like a swipe; the first one is repeated at the end for the loop -->
                                 <div class="post-track">
-                                    <img data-src="assets/images/growth/post-1.webp" width="864" height="1080" alt="Publicação Serralves Garden: Discover the Boavista lifestyle in the heart of Porto" loading="lazy" decoding="async">
-                                    <img data-src="assets/images/growth/post-2.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 2: cozinha" loading="lazy" decoding="async">
-                                    <img data-src="assets/images/growth/post-3.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 3: sala" loading="lazy" decoding="async">
-                                    <img data-src="assets/images/growth/post-4.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 4: quarto" loading="lazy" decoding="async">
-                                    <img data-src="assets/images/growth/post-5.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 5: a place to live, dream and grow up in safety" loading="lazy" decoding="async">
-                                    <img data-src="assets/images/growth/post-6.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 6: serralvesgardenboavista.pt, VA Properties" loading="lazy" decoding="async">
-                                    <img data-src="assets/images/growth/post-1.webp" width="864" height="1080" alt="" loading="lazy" decoding="async">
+                                    <img data-src="assets/images/growth/post-1.webp" width="864" height="1080" alt="Publicação Serralves Garden: Discover the Boavista lifestyle in the heart of Porto" decoding="async">
+                                    <img data-src="assets/images/growth/post-2.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 2: cozinha" decoding="async">
+                                    <img data-src="assets/images/growth/post-3.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 3: sala" decoding="async">
+                                    <img data-src="assets/images/growth/post-4.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 4: quarto" decoding="async">
+                                    <img data-src="assets/images/growth/post-5.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 5: a place to live, dream and grow up in safety" decoding="async">
+                                    <img data-src="assets/images/growth/post-6.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 6: serralvesgardenboavista.pt, VA Properties" decoding="async">
+                                    <img data-src="assets/images/growth/post-1.webp" width="864" height="1080" alt="" decoding="async">
                                 </div>
                             </div>
                             <div class="post-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
