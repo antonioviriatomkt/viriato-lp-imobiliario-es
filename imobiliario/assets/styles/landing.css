@@ -315,6 +315,11 @@ section.tabs.new.tiers { pointer-events: auto; }
   .tier-services { margin-top: 24px; }
   .tier-slides figcaption { left: 16px; right: 16px; bottom: 14px; }
   .tier-proj, .tier-proj small { font-size: 13px; }
+  /* Experience and Growth: the images open inside the service slot
+     (scripts/tiers.js), not above the card; hidden here until moved */
+  .tier[data-media-in-slot] > .tier-media { display: none; }
+  .tier-services details > .tier-media { margin: 14px; border-radius: 14px; }
+  .tier-services details > p + .tier-media { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tier-cta .orb, .tier-proj .dot { animation: none; }

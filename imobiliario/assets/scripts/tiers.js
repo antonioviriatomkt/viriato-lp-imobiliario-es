@@ -7,6 +7,7 @@
      Only the image on show and the next one are downloaded (phones on mobile
      data), in the size the screen needs (srcset in images/tiers/).
    - Services with a description open like a dropdown (one at a time).
+   - Experience and Growth on phones: the images open inside the service slot.
    - "Pedir proposta …" preselects the pack in the contact form. */
 (function () {
   var DELAY = 5000;
@@ -111,8 +112,29 @@
     anim.oncancel = function () { if (d._anim === anim) d._anim = null; d.style.overflow = ''; };
   }
 
+  // Experience and Growth on phones (data-media-in-slot): the images open
+  // inside the service slot, below its text and above the next slot, rather
+  // than above the card, where a visitor who opened a lower slot wouldn't
+  // scroll back up to see them. They move to whichever slot is opened, and
+  // rows without a text (Growth) become slots that open to the images.
+  var TOG = '<svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg>';
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
+    var tier = list.closest('.tier');
+    var media = phone && tier && tier.hasAttribute('data-media-in-slot') ? tier.querySelector('.tier-media') : null;
+    if (media) {
+      Array.prototype.forEach.call(list.children, function (li) {
+        if (li.classList.contains('has-more')) return;
+        var d = document.createElement('details'), s = document.createElement('summary');
+        while (li.firstChild) s.appendChild(li.firstChild);
+        s.insertAdjacentHTML('beforeend', TOG);
+        d.appendChild(s);
+        li.appendChild(d);
+        li.classList.add('has-more');
+      });
+    }
     var items = Array.prototype.slice.call(list.querySelectorAll('details'));
+    if (media && items.length) items[0].appendChild(media); // hidden until a slot opens
     items.forEach(function (d) {
       d._open = d.open;
       if (phone) setOpen(d, false, false);
@@ -120,6 +142,7 @@
         e.preventDefault(); // the native toggle has no motion
         var open = !d._open;
         if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
+        if (open && media) d.appendChild(media); // after the others start closing: they shrink smoothly
         setOpen(d, open, true);
       });
     });

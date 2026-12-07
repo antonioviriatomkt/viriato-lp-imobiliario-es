@@ -179,7 +179,7 @@ require __DIR__ . '/inc/nav.php';
                 <a class="tier-cta goto" href="#contactoForm" data-pack="Launch"><span class="tier-cta-label"><span class="orb" aria-hidden="true"></span>Pedir proposta Launch</span> <svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m586.92-226.92-28.54-27.54 206.31-206.31H120v-40h645.46L559.38-707.08l27.54-27.54 253.85 253.85-253.85 253.85Z"/></svg></a>
             </div>
         </article>
-        <article class="tier tier-card media-right" id="experience">
+        <article class="tier tier-card media-right" id="experience" data-media-in-slot>
             <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Experience">
                 <div class="tier-slides">
                     <figure class="active" aria-roledescription="slide" aria-label="1 de 2">
@@ -228,7 +228,7 @@ require __DIR__ . '/inc/nav.php';
                 <a class="tier-cta goto" href="#contactoForm" data-pack="Experience"><span class="tier-cta-label"><span class="orb" aria-hidden="true"></span>Pedir proposta Experience</span> <svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m586.92-226.92-28.54-27.54 206.31-206.31H120v-40h645.46L559.38-707.08l27.54-27.54 253.85 253.85-253.85 253.85Z"/></svg></a>
             </div>
         </article>
-        <article class="tier tier-card media-left" id="growth">
+        <article class="tier tier-card media-left" id="growth" data-media-in-slot>
             <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Growth">
                 <div class="tier-slides">
                     <figure class="active" aria-roledescription="slide" aria-label="1 de 4">
