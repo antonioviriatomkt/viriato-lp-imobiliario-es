@@ -84,6 +84,8 @@
     // their <source>s): it is only downloaded once that slide is next in line
     function load(n) {
       var fig = slides[(n + slides.length) % slides.length];
+      var bg = fig.querySelector('img.tier-bg[data-src]');
+      if (bg) { bg.src = bg.dataset.src; bg.removeAttribute('data-src'); }
       var v = fig.querySelector('video');
       if (v) {
         if (v._loaded) return;
@@ -96,7 +98,7 @@
         v.load();
         return;
       }
-      var img = fig.querySelector('img');
+      var img = fig.querySelector('img:not(.tier-bg)');
       if (!img || !img.dataset.src) return;
       if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
@@ -114,7 +116,7 @@
       slides[i].removeAttribute('aria-hidden');
       v = video(i);
       if (v) { load(i); try { v.currentTime = 0; } catch (e) {} }
-      load(i + 1);
+      if (!manual) load(i + 1); // manual: a slide only loads when chosen
     }
     // a video plays to the end and then hands over (or starts again while
     // the mouse is over it); images stay DELAY each
@@ -155,12 +157,12 @@
     // only rotate while on screen; fetch the next image once it is close
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { load(i); load(i + 1); }
+        if (entries[0].isIntersecting) { load(i); if (!manual) load(i + 1); }
       }, { rootMargin: '400px 0px' }).observe(slider);
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting; run();
       }, { threshold: 0.3 }).observe(slider);
-    } else { load(i); load(i + 1); visible = true; run(); }
+    } else { load(i); if (!manual) load(i + 1); visible = true; run(); }
 
     // pause while the mouse is over the images (not the card: reading it
     // shouldn't stop them). Mouse only: a tap would otherwise "enter" and

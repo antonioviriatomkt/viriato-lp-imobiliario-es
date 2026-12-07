@@ -185,7 +185,7 @@ require __DIR__ . '/inc/nav.php';
             <!-- data-tier-manual: no rotation; the service rows (data-media) choose what shows here -->
             <div class="tier-media tier-slider" data-tier-slider data-tier-manual aria-roledescription="carrossel" aria-label="Imagens Experience">
                 <div class="tier-slides">
-                    <figure class="active" aria-roledescription="slide" aria-label="1 de 2" data-media="vshow">
+                    <figure class="active" aria-roledescription="slide" aria-label="1 de 3" data-media="vshow">
                         <!-- tiers.js sets the sources when the video is close, plays it
                              while on screen and moves on when it ends -->
                         <video muted playsinline preload="none" poster="assets/video/vshow.webp" aria-label="V-SHOW® — visita virtual 3D">
@@ -196,10 +196,26 @@ require __DIR__ . '/inc/nav.php';
                             <p class="tier-proj"><span class="dot" aria-hidden="true"></span>V-SHOW®<span class="sep" aria-hidden="true">•</span><small>Visita virtual 3D</small></p>
                         </figcaption>
                     </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="2 de 2" aria-hidden="true" data-media="app">
-                        <img data-src="assets/images/tiers/aplicacao-vendas-1080.webp" data-srcset="assets/images/tiers/aplicacao-vendas-640.webp 640w, assets/images/tiers/aplicacao-vendas-1080.webp 1080w, assets/images/tiers/aplicacao-vendas-1544.webp 1544w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Aplicação de vendas" loading="lazy" decoding="async">
+                    <figure class="fit" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true" data-media="app">
+                        <!-- interface recording: shown whole (contain) over a blurred copy of its poster -->
+                        <img class="tier-bg" data-src="assets/video/app.webp" alt="" loading="lazy" decoding="async">
+                        <video muted playsinline preload="none" poster="assets/video/app.webp" aria-label="App interativa 3D">
+                            <source data-src="assets/video/app-720.mp4" media="(max-width: 799px)" type="video/mp4">
+                            <source data-src="assets/video/app-1080.mp4" type="video/mp4">
+                        </video>
                         <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Aplicação de vendas<span class="sep" aria-hidden="true">•</span><small>Disponibilidade e preços</small></p>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>App interativa 3D<span class="sep" aria-hidden="true">•</span><small>Gémeo digital</small></p>
+                        </figcaption>
+                    </figure>
+                    <figure class="fit" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true" data-media="mkt">
+                        <!-- interface recording: shown whole (contain) over a blurred copy of its poster -->
+                        <img class="tier-bg" data-src="assets/video/mkt.webp" alt="" loading="lazy" decoding="async">
+                        <video muted playsinline preload="none" poster="assets/video/mkt.webp" aria-label="Marketing Suite">
+                            <source data-src="assets/video/mkt-720.mp4" media="(max-width: 799px)" type="video/mp4">
+                            <source data-src="assets/video/mkt-1080.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Marketing Suite<span class="sep" aria-hidden="true">•</span><small>Materiais de venda</small></p>
                         </figcaption>
                     </figure>
                 </div>

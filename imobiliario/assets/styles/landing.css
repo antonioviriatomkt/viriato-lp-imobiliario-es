@@ -258,6 +258,14 @@ section.tabs.new.tiers { pointer-events: auto; }
 .tier-slides figure img { transform: scale(1.04); transition: transform 6s ease; }
 .tier-slides figure.active img { transform: scale(1); }
 .tier-media video { display: block; }
+/* interface recordings (figure.fit): the whole frame, over a blurred and
+   darkened copy of its poster instead of black bars */
+.tier-slides figure.fit video { object-fit: contain; }
+.tier-slides figure.fit img.tier-bg {
+  transform: scale(1.15);
+  filter: blur(28px) brightness(.45);
+  transition: none;
+}
 .tier-slides figure::after {
   content: "";
   position: absolute;
