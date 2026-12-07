@@ -326,6 +326,17 @@ section.tabs.new.tiers { pointer-events: auto; }
   .tier-slides figcaption { left: 16px; right: 16px; bottom: 14px; }
   .tier-proj, .tier-proj small { font-size: 13px; }
 }
+/* Experience shows 16:9 videos: the slot takes their shape at every size (no
+   bars, no cropping). From tablet up it stays beside the services card,
+   below the fixed nav, while the longer card scrolls past. */
+.tier-media.tier-slider[data-tier-manual] { min-height: 0; aspect-ratio: 16 / 9; }
+@media (min-width: 800px) {
+  .tier-media.tier-slider[data-tier-manual] {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .tier-cta .orb, .tier-proj .dot { animation: none; }
   .tier-slides figure, .tier-slides figure img,
