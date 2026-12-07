@@ -12,6 +12,7 @@
   var GALLERIES = {
     "vh": {
       "title": "Villa Heaven",
+      "promotor": "VA Properties",
       "images": [
         "https://viriato.com.pt/aw/images/vh/vh1.webp",
         "https://viriato.com.pt/aw/images/vh/vh2.webp",
@@ -58,6 +59,7 @@
     },
     "natv": {
       "title": "Natura Village",
+      "promotor": "Farimóvel",
       "images": [
         "https://viriato.com.pt/aw/images/natv/natv1.webp",
         "https://viriato.com.pt/aw/images/natv/natv2.webp",
@@ -78,6 +80,7 @@
     },
     "egv": {
       "title": "Evergreen Village",
+      "promotor": "UP Investments",
       "images": [
         "assets/images/galerias/egv/egv1.webp",
         "assets/images/galerias/egv/egv2.webp",
@@ -102,6 +105,7 @@
     },
     "ep": {
       "title": "Evergreen Pure",
+      "promotor": "UP Investments",
       "images": [
         "assets/images/evergreen-pure.webp",
         "https://viriato.com.pt/media/resized/T1---Evergreen-Pure-2000.jpg",
@@ -110,6 +114,7 @@
     },
     "torre": {
       "title": "Torre",
+      "promotor": "Vanguard Properties",
       "images": [
         "https://viriato.com.pt/aw/images/torre/torre1.webp",
         "https://viriato.com.pt/aw/images/torre/torre2.webp",
@@ -128,6 +133,9 @@
       ]
     }
   };
+
+  // also used by the Launch slideshow (tiers.js), which picks random images
+  window.GALERIAS = GALLERIES;
 
   var lb, img, title, prevBtn, nextBtn, closeBtn, current, index = 0, lastFocus = null, touchX = null;
 
