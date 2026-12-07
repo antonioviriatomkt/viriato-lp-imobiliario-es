@@ -12,6 +12,8 @@
      shows its image or video, which loops.
    - Services with a description open like a dropdown (one at a time); a row
      with data-media="…" brings up the slide with the same data-media.
+     Growth's rows have no description: they are buttons (li.has-media) that
+     only pick the slide.
    - Launch (data-tier-random="12") shows random images from the
      developments' galleries (window.GALERIAS, galeria.js), a new mix on every
      visit; the slides in the HTML are only the fallback without JS.
@@ -84,11 +86,16 @@
     // their <source>s): it is only downloaded once that slide is next in line
     function load(n) {
       var fig = slides[(n + slides.length) % slides.length];
-      var bg = fig.querySelector('img.tier-bg[data-src]');
-      if (bg) { bg.src = bg.dataset.src; bg.removeAttribute('data-src'); }
+      // every image of the slide (a slide can hold several: Growth)
+      fig.querySelectorAll('img[data-src]').forEach(function (img) {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        img.loading = 'eager';
+        img.removeAttribute('data-srcset');
+        img.removeAttribute('data-src');
+      });
       var v = fig.querySelector('video');
-      if (v) {
-        if (v._loaded) return;
+      if (v && !v._loaded) {
         v._loaded = true;
         v.querySelectorAll('source[data-src]').forEach(function (src) {
           src.src = src.dataset.src;
@@ -96,15 +103,7 @@
         });
         v.preload = 'auto';
         v.load();
-        return;
       }
-      var img = fig.querySelector('img:not(.tier-bg)');
-      if (!img || !img.dataset.src) return;
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-      img.src = img.dataset.src;
-      img.loading = 'eager';
-      img.removeAttribute('data-srcset');
-      img.removeAttribute('data-src');
     }
     function go(n) {
       var v = video(i);
@@ -115,7 +114,8 @@
       slides[i].classList.add('active');
       slides[i].removeAttribute('aria-hidden');
       v = video(i);
-      if (v) { load(i); try { v.currentTime = 0; } catch (e) {} }
+      load(i);
+      if (v) { try { v.currentTime = 0; } catch (e) {} }
       if (!manual) load(i + 1); // manual: a slide only loads when chosen
     }
     // a video plays to the end and then hands over (or starts again while
@@ -237,6 +237,24 @@
         var key = d.parentElement.getAttribute('data-media');
         if (open && key && slider && slider._show) slider._show(key);
         setOpen(d, open, true);
+      });
+    });
+  });
+
+  // Growth: rows without a description (li.has-media > button) pick what
+  // shows beside them; the chosen one stays highlighted
+  document.querySelectorAll('.tier-services').forEach(function (list) {
+    var rows = Array.prototype.slice.call(list.querySelectorAll('li.has-media'));
+    if (!rows.length) return;
+    var tier = list.closest('.tier');
+    var slider = tier && tier.querySelector('[data-tier-slider]');
+    rows.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () {
+        rows.forEach(function (o) {
+          o.classList.toggle('is-active', o === li);
+          o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
+        });
+        if (slider && slider._show) slider._show(li.getAttribute('data-media'));
       });
     });
   });
