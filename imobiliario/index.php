@@ -114,7 +114,9 @@ require __DIR__ . '/inc/nav.php';
         </header>
         <div class="tiers-list">
         <article class="tier tier-card media-left" id="launch">
-            <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Launch">
+            <!-- data-tier-random: tiers.js swaps these for random images from the
+                 developments' galleries (galeria.js); these five stay without JS -->
+            <div class="tier-media tier-slider" data-tier-slider data-tier-random="12" aria-roledescription="carrossel" aria-label="Imagens Launch">
                 <div class="tier-slides">
                     <figure class="active" aria-roledescription="slide" aria-label="1 de 5">
                         <img src="assets/images/tiers/villa-heaven-1080.webp" srcset="assets/images/tiers/villa-heaven-640.webp 640w, assets/images/tiers/villa-heaven-1080.webp 1080w, assets/images/tiers/villa-heaven-1600.webp 1600w, assets/images/tiers/villa-heaven-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Heaven" loading="lazy" decoding="async">
@@ -180,18 +182,40 @@ require __DIR__ . '/inc/nav.php';
             </div>
         </article>
         <article class="tier tier-card media-right" id="experience" data-media-in-slot>
-            <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Experience">
+            <!-- data-tier-manual: no rotation; the service rows (data-media) choose what shows here -->
+            <div class="tier-media tier-slider" data-tier-slider data-tier-manual aria-roledescription="carrossel" aria-label="Imagens Experience">
                 <div class="tier-slides">
-                    <figure class="active" aria-roledescription="slide" aria-label="1 de 2">
-                        <img src="assets/images/tiers/villa-heaven-vshow-1080.webp" srcset="assets/images/tiers/villa-heaven-vshow-640.webp 640w, assets/images/tiers/villa-heaven-vshow-1080.webp 1080w, assets/images/tiers/villa-heaven-vshow-1600.webp 1600w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Heaven" loading="lazy" decoding="async">
+                    <figure class="active" aria-roledescription="slide" aria-label="1 de 3" data-media="vshow">
+                        <!-- tiers.js sets the sources when the video is close, plays it
+                             while on screen and moves on when it ends -->
+                        <video muted playsinline preload="none" poster="assets/video/vshow.webp" aria-label="V-SHOW® — visita virtual 3D">
+                            <source data-src="assets/video/vshow-720.mp4" media="(max-width: 799px)" type="video/mp4">
+                            <source data-src="assets/video/vshow-1080.mp4" type="video/mp4">
+                        </video>
                         <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Villa Heaven<span class="sep" aria-hidden="true">•</span><small>V-SHOW®</small></p>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>V-SHOW®<span class="sep" aria-hidden="true">•</span><small>Visita virtual 3D</small></p>
                         </figcaption>
                     </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="2 de 2" aria-hidden="true">
-                        <img data-src="assets/images/tiers/aplicacao-vendas-1080.webp" data-srcset="assets/images/tiers/aplicacao-vendas-640.webp 640w, assets/images/tiers/aplicacao-vendas-1080.webp 1080w, assets/images/tiers/aplicacao-vendas-1544.webp 1544w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Aplicação de vendas" loading="lazy" decoding="async">
+                    <figure class="fit" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true" data-media="app">
+                        <!-- interface recording: shown whole (contain) over a blurred copy of its poster -->
+                        <img class="tier-bg" data-src="assets/video/app.webp" alt="" loading="lazy" decoding="async">
+                        <video muted playsinline preload="none" poster="assets/video/app.webp" aria-label="App interativa 3D">
+                            <source data-src="assets/video/app-720.mp4" media="(max-width: 799px)" type="video/mp4">
+                            <source data-src="assets/video/app-1080.mp4" type="video/mp4">
+                        </video>
                         <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Aplicação de vendas<span class="sep" aria-hidden="true">•</span><small>Disponibilidade e preços</small></p>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>App interativa 3D<span class="sep" aria-hidden="true">•</span><small>Gémeo digital</small></p>
+                        </figcaption>
+                    </figure>
+                    <figure class="fit" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true" data-media="mkt">
+                        <!-- interface recording: shown whole (contain) over a blurred copy of its poster -->
+                        <img class="tier-bg" data-src="assets/video/mkt.webp" alt="" loading="lazy" decoding="async">
+                        <video muted playsinline preload="none" poster="assets/video/mkt.webp" aria-label="Marketing Suite">
+                            <source data-src="assets/video/mkt-720.mp4" media="(max-width: 799px)" type="video/mp4">
+                            <source data-src="assets/video/mkt-1080.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Marketing Suite<span class="sep" aria-hidden="true">•</span><small>Materiais de venda</small></p>
                         </figcaption>
                     </figure>
                 </div>
@@ -200,59 +224,63 @@ require __DIR__ . '/inc/nav.php';
                 <h4>Experience</h4>
                 <p>Os compradores não deviam ter de imaginar o seu projeto. Deviam poder explorá-lo. Uma plataforma de vendas interativa reúne plantas, imagens 3D e disponibilidades em tempo real num único espaço interativo, onde o interesse se transforma em convicção.</p>
                 <ul class="tier-services">
-                    <li class="has-more is-open">
+                    <li class="has-more is-open" data-media="vshow">
                         <details open>
                             <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="m443.85-187.92-197.7-114.23q-17.07-9.85-26.61-26.31T210-364.62v-228.46q0-19.69 9.54-36.15 9.54-16.46 26.61-26.31l197.7-114.23q17.07-9.84 36.15-9.84t36.15 9.84l197.7 114.23q17.07 9.85 26.61 26.31t9.54 36.15v228.46q0 19.7-9.54 36.16-9.54 16.46-26.61 26.31l-197.7 114.23q-17.07 9.84-36.15 9.84t-36.15-9.84Zm6.15-65.46V-462L270-565.39v200.77q0 3.08 1.54 5.77 1.54 2.7 4.61 4.62L450-253.38Zm60 0 173.85-100.85q3.07-1.92 4.61-4.62 1.54-2.69 1.54-5.77v-200.77L510-462v208.62ZM100-680v-107.69q0-29.92 21.19-51.12Q142.39-860 172.31-860H280v60H172.31q-5.39 0-8.85 3.46t-3.46 8.85V-680h-60Zm180 580H172.31q-29.92 0-51.12-21.19Q100-142.39 100-172.31V-280h60v107.69q0 5.39 3.46 8.85t8.85 3.46H280v60Zm400 0v-60h107.69q5.39 0 8.85-3.46t3.46-8.85V-280h60v107.69q0 29.92-21.19 51.12Q817.61-100 787.69-100H680Zm120-580v-107.69q0-5.39-3.46-8.85t-8.85-3.46H680v-60h107.69q29.92 0 51.12 21.19Q860-817.61 860-787.69V-680h-60ZM480-513.69l178.77-104.16-172.62-99.46q-3.07-1.92-6.15-1.92-3.08 0-6.15 1.92l-172.62 99.46L480-513.69Zm0 33.07Zm0-33.07ZM510-462Zm-60 0Z"/></svg><span>V-SHOW® · Visita virtual 3D</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
                             <p>Uma visita virtual guiada por pontos de interação, para cada tipologia. Imagens 3D esféricas em alta resolução, análise de tráfego e integração com CRM.</p>
                         </details>
                     </li>
-                    <li class="has-more">
+                    <li class="has-more" data-media="app">
                         <details>
                             <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M292.31-60q-29.92 0-51.12-21.19Q220-102.39 220-132.31v-695.38Q220-858 241-879q21-21 51.31-21h376.92q29.92 0 51.11 21.19 21.2 21.2 21.2 51.12v126.31q16.46 4.3 27.46 17.19 11 12.88 11 29.96v75.38q0 17.08-11 29.97-11 12.88-27.46 17.19v399.38q0 29.92-21.2 51.12Q699.15-60 669.23-60H292.31Zm0-60h376.92q5.38 0 8.85-3.46 3.46-3.46 3.46-8.85v-695.38q0-5.39-3.46-8.85-3.47-3.46-8.85-3.46H292.31q-5.39 0-8.85 3.46t-3.46 8.85v695.38q0 5.39 3.46 8.85t8.85 3.46ZM280-120v-720 720Zm226-604q10.15-10.15 10.15-25.23T506-774.46q-10.15-10.15-25.23-10.15t-25.23 10.15q-10.15 10.15-10.15 25.23T455.54-724q10.15 10.15 25.23 10.15T506-724Z"/></svg><span>App interativa 3D</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
                             <p>Um gémeo digital do empreendimento, para percorrer em voo, com interface e imagem de marca personalizáveis e integração com CRM.</p>
                         </details>
                     </li>
-                    <li class="has-more">
+                    <li class="has-more" data-media="mkt">
                         <details>
                             <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M684.62-604.62h70.76v-70.76h-70.76v70.76Zm0 160h70.76v-70.76h-70.76v70.76Zm0 160h70.76v-70.76h-70.76v70.76ZM660-140v-60h180v-560H467.69v71.77l-60-43.38V-820H900v680H660Zm-600 0v-370l260-185.38L580-510v370H365.39v-190h-90.78v190H60Zm60-60h94.62v-190h210.76v190H520v-280L320-621.23 120-480v280Zm540-350ZM425.38-200v-190H214.62v190-190h210.76v190Z"/></svg><span>Marketing Suite</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
                             <p>Um espaço com a sua marca que reúne todas as brochuras, renders e materiais de venda, de um projeto ou de todo o seu portefólio.</p>
                         </details>
                     </li>
-                    <li class="has-more">
-                        <details>
-                            <summary><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M20-248.46v-48.77q0-39.92 41.69-65.58 41.7-25.65 108.7-25.65 11.07 0 22.3.69t22.62 2.69q-11.69 18.7-17.35 38.81-5.65 20.12-5.65 41.27v56.54H20Zm240 0v-55q0-28.09 15.77-51.35 15.77-23.27 45.46-40.57 29.69-17.31 70.16-25.96 40.46-8.66 88.46-8.66 48.92 0 89.38 8.66 40.46 8.65 70.15 25.96 29.7 17.3 45.16 40.57Q700-331.55 700-303.46v55H260Zm507.69 0v-56.42q0-22.57-5.34-42.54-5.35-19.96-16.04-37.66 11.77-2 22.5-2.69t21.19-.69q67 0 108.5 25.35 41.5 25.34 41.5 65.88v48.77H767.69Zm-444.61-60h314.46v-4.23q-6.15-24.23-51.08-40.77Q541.54-370 480-370q-61.54 0-106.46 16.54-44.93 16.54-50.46 40.77v4.23Zm-152.8-118.85q-28.28 0-48.32-20.11t-20.04-48.35q0-28.61 20.12-48.34 20.11-19.73 48.35-19.73 28.61 0 48.53 19.73 19.93 19.73 19.93 48.46 0 27.88-19.72 48.11-19.71 20.23-48.85 20.23Zm619.72 0q-28 0-48.23-20.23-20.23-20.23-20.23-48.11 0-28.73 20.23-48.46t48.3-19.73q28.93 0 48.66 19.73 19.73 19.73 19.73 48.34 0 28.24-19.68 48.35-19.68 20.11-48.78 20.11ZM480.14-460q-43.22 0-73.6-30.29-30.38-30.28-30.38-73.55 0-44.14 30.28-73.99 30.29-29.86 73.56-29.86 44.13 0 73.99 29.82 29.85 29.81 29.85 73.89 0 43.21-29.81 73.6Q524.21-460 480.14-460Zm.05-60q18.35 0 31-12.84 12.66-12.85 12.66-31.2 0-18.34-12.61-31-12.61-12.65-31.24-12.65-18.15 0-31 12.61-12.85 12.6-12.85 31.24 0 18.15 12.85 31Q461.85-520 480.19-520Zm.43 211.54ZM480-563.84Z"/></svg><span>Eventos de lançamento</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H220v-60h230v-230h60v230h230v60H510v230h-60v-230Z"/></svg></summary>
-                            <p>Convites, apresentações e materiais para o local, para eventos de lançamento e para mediadores.</p>
-                        </details>
-                    </li>
+                    <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M20-248.46v-48.77q0-39.92 41.69-65.58 41.7-25.65 108.7-25.65 11.07 0 22.3.69t22.62 2.69q-11.69 18.7-17.35 38.81-5.65 20.12-5.65 41.27v56.54H20Zm240 0v-55q0-28.09 15.77-51.35 15.77-23.27 45.46-40.57 29.69-17.31 70.16-25.96 40.46-8.66 88.46-8.66 48.92 0 89.38 8.66 40.46 8.65 70.15 25.96 29.7 17.3 45.16 40.57Q700-331.55 700-303.46v55H260Zm507.69 0v-56.42q0-22.57-5.34-42.54-5.35-19.96-16.04-37.66 11.77-2 22.5-2.69t21.19-.69q67 0 108.5 25.35 41.5 25.34 41.5 65.88v48.77H767.69Zm-444.61-60h314.46v-4.23q-6.15-24.23-51.08-40.77Q541.54-370 480-370q-61.54 0-106.46 16.54-44.93 16.54-50.46 40.77v4.23Zm-152.8-118.85q-28.28 0-48.32-20.11t-20.04-48.35q0-28.61 20.12-48.34 20.11-19.73 48.35-19.73 28.61 0 48.53 19.73 19.93 19.73 19.93 48.46 0 27.88-19.72 48.11-19.71 20.23-48.85 20.23Zm619.72 0q-28 0-48.23-20.23-20.23-20.23-20.23-48.11 0-28.73 20.23-48.46t48.3-19.73q28.93 0 48.66 19.73 19.73 19.73 19.73 48.34 0 28.24-19.68 48.35-19.68 20.11-48.78 20.11ZM480.14-460q-43.22 0-73.6-30.29-30.38-30.28-30.38-73.55 0-44.14 30.28-73.99 30.29-29.86 73.56-29.86 44.13 0 73.99 29.82 29.85 29.81 29.85 73.89 0 43.21-29.81 73.6Q524.21-460 480.14-460Zm.05-60q18.35 0 31-12.84 12.66-12.85 12.66-31.2 0-18.34-12.61-31-12.61-12.65-31.24-12.65-18.15 0-31 12.61-12.85 12.6-12.85 31.24 0 18.15 12.85 31Q461.85-520 480.19-520Zm.43 211.54ZM480-563.84Z"/></svg><span>Eventos de lançamento</span></li>
                 </ul>
                 <a class="tier-cta goto" href="#contactoForm" data-pack="Experience"><span class="tier-cta-label"><span class="orb" aria-hidden="true"></span>Pedir proposta Experience</span> <svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m586.92-226.92-28.54-27.54 206.31-206.31H120v-40h645.46L559.38-707.08l27.54-27.54 253.85 253.85-253.85 253.85Z"/></svg></a>
             </div>
         </article>
         <article class="tier tier-card media-left" id="growth" data-media-in-slot>
-            <div class="tier-media tier-slider" data-tier-slider aria-roledescription="carrossel" aria-label="Imagens Growth">
+            <!-- data-tier-manual: the service rows (data-media) choose what shows here.
+                 Serralves Garden (VA Properties): real ads and posts from the campaign -->
+            <div class="tier-media tier-slider growth-media" data-tier-slider data-tier-manual aria-roledescription="carrossel" aria-label="Exemplos Growth — Serralves Garden">
                 <div class="tier-slides">
-                    <figure class="active" aria-roledescription="slide" aria-label="1 de 4">
-                        <img src="assets/images/tiers/clux-comporta-1080.webp" srcset="assets/images/tiers/clux-comporta-640.webp 640w, assets/images/tiers/clux-comporta-1080.webp 1080w, assets/images/tiers/clux-comporta-1600.webp 1600w, assets/images/tiers/clux-comporta-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Clux Comporta" loading="lazy" decoding="async">
+                    <figure class="active stage" aria-roledescription="slide" aria-label="1 de 2" data-media="ads">
+                        <div class="stage-ads">
+                            <img class="ad-story" src="assets/images/growth/ad-story.webp" width="720" height="1280" alt="Anúncio story Serralves Garden: Boavista, 14 apartamentos T2 e T3, desde 770.000€" loading="lazy" decoding="async">
+                            <img class="ad-feed" src="assets/images/growth/ad-feed.webp" width="864" height="1080" alt="Anúncio feed Serralves Garden: Boavista, T2 a T3, desde 770.000€" loading="lazy" decoding="async">
+                        </div>
                         <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Clux Comporta<span class="sep" aria-hidden="true">•</span><small>Vanguard Properties</small></p>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Serralves Garden<span class="sep" aria-hidden="true">•</span><small>Anúncios Meta</small></p>
                         </figcaption>
                     </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="2 de 4" aria-hidden="true">
-                        <img data-src="assets/images/tiers/dashboard-vendas-1080.webp" data-srcset="assets/images/tiers/dashboard-vendas-640.webp 640w, assets/images/tiers/dashboard-vendas-1080.webp 1080w, assets/images/tiers/dashboard-vendas-1600.webp 1600w, assets/images/tiers/dashboard-vendas-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Dashboard de vendas" loading="lazy" decoding="async">
+                    <figure class="stage" aria-roledescription="slide" aria-label="2 de 2" aria-hidden="true" data-media="social">
+                        <div class="stage-post">
+                            <div class="post-card">
+                                <!-- a carousel post: the slides join into one image, so it scrolls
+                                     like a swipe; the first one is repeated at the end for the loop.
+                                     Plain src (not data-src, lazy or async): Safari showed them broken -->
+                                <div class="post-track">
+                                    <img src="assets/images/growth/post-1.webp" width="864" height="1080" alt="Publicação Serralves Garden: Discover the Boavista lifestyle in the heart of Porto">
+                                    <img src="assets/images/growth/post-2.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 2: cozinha">
+                                    <img src="assets/images/growth/post-3.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 3: sala">
+                                    <img src="assets/images/growth/post-4.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 4: quarto">
+                                    <img src="assets/images/growth/post-5.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 5: a place to live, dream and grow up in safety">
+                                    <img src="assets/images/growth/post-6.webp" width="864" height="1080" alt="Publicação Serralves Garden, slide 6: serralvesgardenboavista.pt, VA Properties">
+                                    <img src="assets/images/growth/post-1.webp" width="864" height="1080" alt="">
+                                </div>
+                            </div>
+                            <div class="post-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
                         <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Dashboard de vendas<span class="sep" aria-hidden="true">•</span><small>Pós-lançamento</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="3 de 4" aria-hidden="true">
-                        <img data-src="assets/images/tiers/villa-breeze-website-1080.webp" data-srcset="assets/images/tiers/villa-breeze-website-640.webp 640w, assets/images/tiers/villa-breeze-website-1080.webp 1080w, assets/images/tiers/villa-breeze-website-1600.webp 1600w, assets/images/tiers/villa-breeze-website-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Villa Breeze" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Villa Breeze<span class="sep" aria-hidden="true">•</span><small>Website</small></p>
-                        </figcaption>
-                    </figure>
-                    <figure class="" aria-roledescription="slide" aria-label="4 de 4" aria-hidden="true">
-                        <img data-src="assets/images/tiers/evergreen-village-1080.webp" data-srcset="assets/images/tiers/evergreen-village-640.webp 640w, assets/images/tiers/evergreen-village-1080.webp 1080w, assets/images/tiers/evergreen-village-1600.webp 1600w, assets/images/tiers/evergreen-village-2200.webp 2200w" sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1099px) calc(50vw - 36px), 58vw" alt="Evergreen Village" loading="lazy" decoding="async">
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Evergreen Village<span class="sep" aria-hidden="true">•</span><small>UP Investments</small></p>
+                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Serralves Garden<span class="sep" aria-hidden="true">•</span><small>Instagram</small></p>
                         </figcaption>
                     </figure>
                 </div>
@@ -262,10 +290,10 @@ require __DIR__ . '/inc/nav.php';
                 <p>O Growth é o estúdio de conteúdos do seu projeto.</p>
                 <p>Produzimos tudo o que as equipas comerciais e de marketing precisam, para anúncios, imprensa, newsletters, eventos e redes sociais, com a mesma história e as mesmas imagens criadas no Launch, até à última fração vendida.</p>
                 <ul class="tier-services">
-                    <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M718.46-450v-60h144.62v60H718.46Zm45.69 269.23-115.69-86.77 36.46-47.84 115.69 86.76-36.46 47.85Zm-80.77-465.38L646.92-694l115.69-86.77 36.47 47.85-115.7 86.77ZM210-220.77v-156.15h-40.77q-29.92 0-51.11-21.2-21.2-21.19-21.2-51.11v-61.54q0-29.92 21.2-51.11 21.19-21.2 51.11-21.2h154.62L503.08-690v420L323.85-376.92H270v156.15h-60Zm233.08-155.84v-206.78l-102.62 60.31H169.23q-4.61 0-8.46 3.85-3.85 3.85-3.85 8.46v61.54q0 4.61 3.85 8.46 3.85 3.85 8.46 3.85h171.23l102.62 60.31Zm115.38 21.38v-249.54q23.54 21.31 37.92 53.69 14.39 32.39 14.39 71.08t-14.39 71.08q-14.38 32.38-37.92 53.69ZM300-480Z"/></svg><span>Campanhas de publicidade</span></li>
+                    <li class="has-media is-active" data-media="ads"><button type="button" aria-pressed="true"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M718.46-450v-60h144.62v60H718.46Zm45.69 269.23-115.69-86.77 36.46-47.84 115.69 86.76-36.46 47.85Zm-80.77-465.38L646.92-694l115.69-86.77 36.47 47.85-115.7 86.77ZM210-220.77v-156.15h-40.77q-29.92 0-51.11-21.2-21.2-21.19-21.2-51.11v-61.54q0-29.92 21.2-51.11 21.19-21.2 51.11-21.2h154.62L503.08-690v420L323.85-376.92H270v156.15h-60Zm233.08-155.84v-206.78l-102.62 60.31H169.23q-4.61 0-8.46 3.85-3.85 3.85-3.85 8.46v61.54q0 4.61 3.85 8.46 3.85 3.85 8.46 3.85h171.23l102.62 60.31Zm115.38 21.38v-249.54q23.54 21.31 37.92 53.69 14.39 32.39 14.39 71.08t-14.39 71.08q-14.38 32.38-37.92 53.69ZM300-480Z"/></svg><span>Campanhas de publicidade</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-253.85 333.85-480 560-706.15 602.15-664l-184 184 184 184L560-253.85Z"/></svg></button></li>
                     <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M162.31-130q-29.83 0-51.07-21.24Q90-172.48 90-202.31v-613.46l57 57 66-67 67 67 67-67 66 67 67-67 67 67 66-67 67 67 67-67 66 67 57-57v613.46q0 29.83-21.24 51.07Q827.52-130 797.69-130H162.31Zm0-60H450v-260H150v247.69q0 5.39 3.46 8.85t8.85 3.46ZM510-190h287.69q5.39 0 8.85-3.46t3.46-8.85V-290H510v100Zm0-160h300v-100H510v100ZM150-510h660v-143.85H150V-510Z"/></svg><span>Comunicados de imprensa</span></li>
                     <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M172.31-180Q142-180 121-201q-21-21-21-51.31v-455.38Q100-738 121-759q21-21 51.31-21h615.38Q818-780 839-759q21 21 21 51.31v455.38Q860-222 839-201q-21 21-51.31 21H172.31ZM480-457.69 160-662.31v410q0 5.39 3.46 8.85t8.85 3.46h615.38q5.39 0 8.85-3.46t3.46-8.85v-410L480-457.69Zm0-62.31 313.85-200h-627.7L480-520ZM160-662.31V-720v467.69q0 5.39 3.46 8.85t8.85 3.46H160v-422.31Z"/></svg><span>Newsletters</span></li>
-                    <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M250-410h300v-60H250v60Zm0-120h460v-60H250v60Zm0-120h460v-60H250v60ZM100-118.46v-669.23Q100-818 121-839q21-21 51.31-21h615.38Q818-860 839-839q21 21 21 51.31v455.38Q860-302 839-281q-21 21-51.31 21H241.54L100-118.46ZM216-320h571.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-455.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H172.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v523.08L216-320Zm-56 0v-480 480Z"/></svg><span>Redes sociais</span></li>
+                    <li class="has-media" data-media="social"><button type="button" aria-pressed="false"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M250-410h300v-60H250v60Zm0-120h460v-60H250v60Zm0-120h460v-60H250v60ZM100-118.46v-669.23Q100-818 121-839q21-21 51.31-21h615.38Q818-860 839-839q21 21 21 51.31v455.38Q860-302 839-281q-21 21-51.31 21H241.54L100-118.46ZM216-320h571.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-455.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H172.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v523.08L216-320Zm-56 0v-480 480Z"/></svg><span>Redes sociais</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-253.85 333.85-480 560-706.15 602.15-664l-184 184 184 184L560-253.85Z"/></svg></button></li>
                     <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M640-180v-236.15h140V-180H640Zm-230 0v-600h140v600H410Zm-230 0v-403.84h140V-180H180Z"/></svg><span>Atualizações de venda</span></li>
                 </ul>
                 <a class="tier-cta goto" href="#contactoForm" data-pack="Growth"><span class="tier-cta-label"><span class="orb" aria-hidden="true"></span>Pedir proposta Growth</span> <svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m586.92-226.92-28.54-27.54 206.31-206.31H120v-40h645.46L559.38-707.08l27.54-27.54 253.85 253.85-253.85 253.85Z"/></svg></a>
