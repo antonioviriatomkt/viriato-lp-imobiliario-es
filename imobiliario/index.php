@@ -249,11 +249,10 @@ require __DIR__ . '/inc/nav.php';
         </article>
         <article class="tier tier-card media-left" id="growth">
             <!-- data-tier-manual: the service rows (data-media) choose what shows here.
-                 Serralves Garden (VA Properties): real ads and posts from the campaign, and
-                 the leads per month from HubSpot (totals only) -->
+                 Serralves Garden (VA Properties): real ads and posts from the campaign -->
             <div class="tier-media tier-slider growth-media" data-tier-slider data-tier-manual aria-roledescription="carrossel" aria-label="Exemplos Growth — Serralves Garden">
                 <div class="tier-slides">
-                    <figure class="active stage" aria-roledescription="slide" aria-label="1 de 3" data-media="ads">
+                    <figure class="active stage" aria-roledescription="slide" aria-label="1 de 2" data-media="ads">
                         <div class="stage-ads">
                             <img class="ad-story" src="assets/images/growth/ad-story.webp" width="720" height="1280" alt="Anúncio story Serralves Garden: Boavista, 14 apartamentos T2 e T3, desde 770.000€" loading="lazy" decoding="async">
                             <img class="ad-feed" src="assets/images/growth/ad-feed.webp" width="864" height="1080" alt="Anúncio feed Serralves Garden: Boavista, T2 a T3, desde 770.000€" loading="lazy" decoding="async">
@@ -262,7 +261,7 @@ require __DIR__ . '/inc/nav.php';
                             <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Serralves Garden<span class="sep" aria-hidden="true">•</span><small>Anúncios Meta</small></p>
                         </figcaption>
                     </figure>
-                    <figure class="stage" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true" data-media="social">
+                    <figure class="stage" aria-roledescription="slide" aria-label="2 de 2" aria-hidden="true" data-media="social">
                         <div class="stage-post">
                             <div class="post-card">
                                 <!-- a carousel post: the slides join into one image, so it scrolls
@@ -283,25 +282,6 @@ require __DIR__ . '/inc/nav.php';
                             <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Serralves Garden<span class="sep" aria-hidden="true">•</span><small>Instagram</small></p>
                         </figcaption>
                     </figure>
-                    <figure class="stage" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true" data-media="sales">
-                        <div class="stage-chart">
-                            <div class="chart-card">
-                                <p class="chart-label">Contactos por mês</p>
-                                <p class="chart-total"><strong>60</strong> contactos <span>maio a setembro de 2026</span></p>
-                                <ol class="chart-bars" aria-label="Contactos por mês, maio a setembro de 2026">
-                                    <li style="--v: 4"><b>4</b><i></i><span>Mai</span></li>
-                                    <li style="--v: 12"><b>12</b><i></i><span>Jun</span></li>
-                                    <li style="--v: 15"><b>15</b><i></i><span>Jul</span></li>
-                                    <li style="--v: 22"><b>22</b><i></i><span>Ago</span></li>
-                                    <li style="--v: 7"><b>7</b><i></i><span>Set</span></li>
-                                </ol>
-                                <p class="chart-note"><strong>78%</strong> chegaram através de anúncios nas redes sociais</p>
-                            </div>
-                        </div>
-                        <figcaption>
-                            <p class="tier-proj"><span class="dot" aria-hidden="true"></span>Serralves Garden<span class="sep" aria-hidden="true">•</span><small>HubSpot</small></p>
-                        </figcaption>
-                    </figure>
                 </div>
             </div>
             <div class="tier-panel">
@@ -313,7 +293,7 @@ require __DIR__ . '/inc/nav.php';
                     <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M162.31-130q-29.83 0-51.07-21.24Q90-172.48 90-202.31v-613.46l57 57 66-67 67 67 67-67 66 67 67-67 67 67 66-67 67 67 67-67 66 67 57-57v613.46q0 29.83-21.24 51.07Q827.52-130 797.69-130H162.31Zm0-60H450v-260H150v247.69q0 5.39 3.46 8.85t8.85 3.46ZM510-190h287.69q5.39 0 8.85-3.46t3.46-8.85V-290H510v100Zm0-160h300v-100H510v100ZM150-510h660v-143.85H150V-510Z"/></svg><span>Comunicados de imprensa</span></li>
                     <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M172.31-180Q142-180 121-201q-21-21-21-51.31v-455.38Q100-738 121-759q21-21 51.31-21h615.38Q818-780 839-759q21 21 21 51.31v455.38Q860-222 839-201q-21 21-51.31 21H172.31ZM480-457.69 160-662.31v410q0 5.39 3.46 8.85t8.85 3.46h615.38q5.39 0 8.85-3.46t3.46-8.85v-410L480-457.69Zm0-62.31 313.85-200h-627.7L480-520ZM160-662.31V-720v467.69q0 5.39 3.46 8.85t8.85 3.46H160v-422.31Z"/></svg><span>Newsletters</span></li>
                     <li class="has-media" data-media="social"><button type="button" aria-pressed="false"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M250-410h300v-60H250v60Zm0-120h460v-60H250v60Zm0-120h460v-60H250v60ZM100-118.46v-669.23Q100-818 121-839q21-21 51.31-21h615.38Q818-860 839-839q21 21 21 51.31v455.38Q860-302 839-281q-21 21-51.31 21H241.54L100-118.46ZM216-320h571.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-455.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H172.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v523.08L216-320Zm-56 0v-480 480Z"/></svg><span>Redes sociais</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-253.85 333.85-480 560-706.15 602.15-664l-184 184 184 184L560-253.85Z"/></svg></button></li>
-                    <li class="has-media" data-media="sales"><button type="button" aria-pressed="false"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M640-180v-236.15h140V-180H640Zm-230 0v-600h140v600H410Zm-230 0v-403.84h140V-180H180Z"/></svg><span>Atualizações de venda</span><svg class="tog" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-253.85 333.85-480 560-706.15 602.15-664l-184 184 184 184L560-253.85Z"/></svg></button></li>
+                    <li><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M640-180v-236.15h140V-180H640Zm-230 0v-600h140v600H410Zm-230 0v-403.84h140V-180H180Z"/></svg><span>Atualizações de venda</span></li>
                 </ul>
                 <a class="tier-cta goto" href="#contactoForm" data-pack="Growth"><span class="tier-cta-label"><span class="orb" aria-hidden="true"></span>Pedir proposta Growth</span> <svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m586.92-226.92-28.54-27.54 206.31-206.31H120v-40h645.46L559.38-707.08l27.54-27.54 253.85 253.85-253.85 253.85Z"/></svg></a>
             </div>

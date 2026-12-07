@@ -352,7 +352,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 }
 .tier-slides figure.stage::after { inset: 82% 0 0; }
 .tier-media .stage img { position: static; width: 100%; height: auto; transform: none; transition: none; }
-.stage-ads, .stage-post, .stage-chart {
+.stage-ads, .stage-post {
   position: absolute;
   inset: 0 0 9% 0; /* room for the caption */
   display: flex;
@@ -422,61 +422,6 @@ section.tabs.new.tiers { pointer-events: auto; }
 .tier-slides figure:not(.active) .post-track,
 .tier-slides figure:not(.active) .post-dots i { animation-play-state: paused; }
 
-/* sales updates: leads per month from HubSpot */
-.chart-card {
-  box-sizing: border-box;
-  width: min(84cqi, 520px);
-  padding: clamp(20px, 4cqi, 36px);
-  border-radius: 25px;
-  background-color: rgba(var(--c--1), .35);
-  border: 1px solid rgba(var(--c--2), .25);
-  backdrop-filter: blur(10px);
-  color: #fff;
-}
-.chart-label { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #959CA5; }
-.chart-total { margin: 10px 0 0; font-size: 18px; font-weight: 300; }
-.chart-total strong { font-size: clamp(40px, min(9cqi, 11cqh), 72px); font-weight: 400; line-height: 1; margin-right: 6px; }
-.chart-total span { display: block; margin-top: 6px; font-size: 14px; color: #959CA5; }
-.chart-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(8px, 2.4cqi, 18px);
-  height: clamp(90px, 24cqh, 200px);
-  margin: 22px 0 0;
-  padding: 0 0 26px;
-  list-style: none;
-  border-bottom: 1px solid rgba(var(--c--2), .2);
-  position: relative;
-}
-.chart-bars li {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px;
-  position: relative;
-}
-.chart-bars i {
-  width: 100%;
-  height: calc(var(--v) / 22 * (100% - 26px));
-  border-radius: 8px 8px 2px 2px;
-  background: linear-gradient(to top, rgba(var(--c--3), .55), rgb(var(--c--4)));
-  transform-origin: bottom;
-  transform: scaleY(0);
-  transition: transform .9s cubic-bezier(.22, .61, .36, 1);
-}
-.chart-bars li:nth-child(2) i { transition-delay: .08s; }
-.chart-bars li:nth-child(3) i { transition-delay: .16s; }
-.chart-bars li:nth-child(4) i { transition-delay: .24s; }
-.chart-bars li:nth-child(5) i { transition-delay: .32s; }
-.tier-slides figure.active .chart-bars i { transform: scaleY(1); }
-.chart-bars b { font-size: 14px; font-weight: 400; }
-.chart-bars span { position: absolute; bottom: -24px; font-size: 13px; color: #959CA5; }
-.chart-note { margin: 18px 0 0; font-size: 15px; line-height: 1.5; font-weight: 300; color: #959CA5; }
-.chart-note strong { color: #fff; font-size: 22px; font-weight: 400; margin-right: 4px; }
-
 /* Growth rows (li.has-media > button): they pick the media; the chosen one
    looks like an open row */
 .tier-services li.has-media { display: block; padding: 0; }
@@ -508,7 +453,7 @@ section.tabs.new.tiers { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   .post-track, .post-dots i { animation: none; }
   .post-dots i:first-child { opacity: 1; }
-  .chart-bars i, .tier-slides figure.stage .stage-ads img { transition: none; }
+  .tier-slides figure.stage .stage-ads img { transition: none; }
 }
 
 /* Projetos Selecionados — phones change project by dragging with the finger

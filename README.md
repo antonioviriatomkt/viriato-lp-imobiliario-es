@@ -46,7 +46,7 @@ tools/
 | `assets/scripts/projetos.js` | Projetos Selecionados: arrastar com o dedo para mudar de projeto (telemóvel e tablet). Usa o slider do `main.js` |
 | `assets/scripts/galeria.js` | Popup de imagens dos Projetos Selecionados. As mesmas listas (`window.GALERIAS`, com o promotor) alimentam o slideshow do Launch. As listas vêm da galeria da Marketing Suite (`viriato.com.pt/aw/`); Evergreen Village vem de cópias leves em `assets/images/galerias/egv/` |
 | `assets/video/{vshow,app,mkt}-*.mp4` | Vídeos do Experience (V-SHOW®, App interativa 3D, Marketing Suite): 1080p e 720p (telemóveis), sem som, e `<nome>.webp` (poster). Os de interface (`figure.fit`) aparecem inteiros sobre o poster desfocado. Só descarrega quando o slide está perto. O Experience (`data-tier-manual`) não roda sozinho: abrir uma linha de serviço com `data-media` mostra o slide com o mesmo `data-media`, e o vídeo fica em loop |
-| `assets/images/growth/` | Growth (Serralves Garden, VA Properties): anúncios Meta (`ad-story`, `ad-feed`) e o carrossel do Instagram (`post-1…6`), em webp. As linhas de serviço do Growth são botões (`li.has-media`) que escolhem o que aparece; o gráfico de contactos (HubSpot, só totais por mês) está em HTML no `index.php` |
+| `assets/images/growth/` | Growth (Serralves Garden, VA Properties): anúncios Meta (`ad-story`, `ad-feed`) e o carrossel do Instagram (`post-1…6`), em webp. As linhas de serviço do Growth são botões (`li.has-media`) que escolhem o que aparece |
 | `assets/images/tiers/` | Imagens do Thinking 360° em 640/1080/1600/2200 px (webp, `srcset`). Ao trocar uma imagem, gerar as mesmas larguras |
 | `assets/cookies-pt.html` | o banner de cookies que o `cookies.js` vai buscar |
 
