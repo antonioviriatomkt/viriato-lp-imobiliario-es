@@ -4,8 +4,10 @@
    - Images change on their own every 5 s (crossfade), only while the tier is
      on screen; they pause under the mouse, and don't move
      for visitors who ask for reduced motion. Swipe changes them on phones.
-     Only the image on show and the next one are downloaded (phones on mobile
-     data), in the size the screen needs (srcset in images/tiers/).
+     Only the image on show and the next two are downloaded (phones on mobile
+     data), in the size the screen needs (srcset in images/tiers/). A slide
+     only changes once the next image is downloaded and decoded (8 s at most),
+     so the crossfade never shows an empty or half-drawn image.
    - A slide can be a video: it plays while on screen and the next slide
      comes when it ends; only loaded when it is next in line.
    - Experience (data-tier-manual) doesn't rotate: opening a service row
@@ -20,6 +22,7 @@
    - "Pedir proposta …" preselects the pack in the contact form. */
 (function () {
   var DELAY = 5000;
+  var WAIT = 8000; // longest a slide waits for the next image before moving on anyway
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function shuffle(a) {
@@ -75,7 +78,7 @@
 
   document.querySelectorAll('[data-tier-slider]').forEach(function (slider) {
     var slides = slider.querySelectorAll('.tier-slides > figure');
-    var i = 0, timer = null, visible = false, held = false;
+    var i = 0, timer = null, token = 0, visible = false, held = false;
     // data-tier-manual: nothing moves on its own, the service rows choose
     var manual = slider.hasAttribute('data-tier-manual');
     if (!slides.length || (slides.length < 2 && !slides[0].querySelector('video'))) return;
@@ -118,19 +121,45 @@
       v = video(i);
       load(i);
       if (v) { try { v.currentTime = 0; } catch (e) {} }
-      if (!manual) load(i + 1); // manual: a slide only loads when chosen
+      // manual: a slide only loads when chosen; otherwise the next two are
+      // fetched ahead, so a slow image has ~10 s instead of 5 to arrive
+      if (!manual) { load(i + 1); load(i + 2); }
+    }
+    // cb once every image of slide n is downloaded and decoded (or failed),
+    // at most WAIT ms: the crossfade never reveals an empty or half-drawn image
+    function ready(n, cb) {
+      var imgs = slides[(n + slides.length) % slides.length].querySelectorAll('img');
+      var left = imgs.length + 1, done = false;
+      function one() { if (--left === 0 && !done) { done = true; clearTimeout(cap); cb(); } }
+      var cap = setTimeout(function () { if (!done) { done = true; cb(); } }, WAIT);
+      imgs.forEach(function (img) {
+        function decoded() { if (img.decode) img.decode().then(one, one); else one(); }
+        if (img.complete && img.naturalWidth) decoded();
+        else if (img.complete && img.getAttribute('src')) one(); // broken: don't wait
+        else {
+          img.addEventListener('load', decoded, { once: true });
+          img.addEventListener('error', one, { once: true });
+        }
+      });
+      one();
     }
     // a video plays to the end and then hands over (or starts again while
     // the mouse is over it); images stay DELAY each
+    // DELAY on each image, then on to the next as soon as it is ready
     function run() {
-      clearInterval(timer); timer = null;
+      clearTimeout(timer); timer = null; token++;
       var v = video(i);
       if (v) {
         if (!still && visible) { load(i); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         else v.pause();
         return;
       }
-      if (!manual && !still && visible && !held) timer = setInterval(function () { go(i + 1); }, DELAY);
+      if (manual || still || !visible || held) return;
+      var t = token;
+      timer = setTimeout(function () {
+        load(i + 1);
+        ready(i + 1, function () { if (t === token) { go(i + 1); run(); } });
+      }, DELAY);
     }
     function hold(on) { held = on; run(); }
 
@@ -159,12 +188,12 @@
     // only rotate while on screen; fetch the next image once it is close
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { load(i); if (!manual) load(i + 1); }
+        if (entries[0].isIntersecting) { load(i); if (!manual) { load(i + 1); load(i + 2); } }
       }, { rootMargin: '400px 0px' }).observe(slider);
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting; run();
       }, { threshold: 0.3 }).observe(slider);
-    } else { load(i); if (!manual) load(i + 1); visible = true; run(); }
+    } else { load(i); if (!manual) { load(i + 1); load(i + 2); } visible = true; run(); }
 
     // pause while the mouse is over the images (not the card: reading it
     // shouldn't stop them). Mouse only: a tap would otherwise "enter" and
