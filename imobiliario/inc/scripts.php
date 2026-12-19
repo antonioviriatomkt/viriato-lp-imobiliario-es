@@ -17,6 +17,8 @@
 <?php endif; ?>
 <script src="<?= asset('scripts/forms.js') ?>" nonce="<?= NONCE ?>"></script>
 
+<?php if (!empty($pagina['landing']) && !defined('VERCEL')) require __DIR__ . '/tracking.php'; ?>
+
 <?php require __DIR__ . '/schema.php'; ?>
 
 </body>

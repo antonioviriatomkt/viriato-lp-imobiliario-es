@@ -30,8 +30,9 @@ if (!defined('BASE')) {
     define('BASE', rtrim($dir, '/') . '/');
 }
 
-// Fora de /imobiliario/ (ex. pasta de teste) a página não é indexada.
-define('INDEXAVEL', BASE === '/imobiliario/');
+// A página não é indexada (noindex, nofollow), pedido de 19/12/2026.
+// Para voltar a indexar em /imobiliario/: define('INDEXAVEL', BASE === '/imobiliario/');
+define('INDEXAVEL', false);
 
 /** URL de um ficheiro em assets/, com versão (hash do conteúdo) para CSS/JS. */
 function asset(string $path): string

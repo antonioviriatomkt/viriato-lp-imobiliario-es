@@ -4,22 +4,27 @@
    - Images change on their own every 5 s (crossfade), only while the tier is
      on screen; they pause under the mouse, and don't move
      for visitors who ask for reduced motion. Swipe changes them on phones.
-     Only the image on show and the next one are downloaded (phones on mobile
-     data), in the size the screen needs (srcset in images/tiers/).
+     Only the image on show and the next two are downloaded (phones on mobile
+     data), in the size the screen needs (srcset in images/tiers/). A slide
+     only changes once the next image is downloaded and decoded (8 s at most),
+     so the crossfade never shows an empty or half-drawn image.
    - A slide can be a video: it plays while on screen and the next slide
      comes when it ends; only loaded when it is next in line.
    - Experience (data-tier-manual) doesn't rotate: opening a service row
      shows its image or video, which loops.
    - Services with a description open like a dropdown (one at a time); a row
-     with data-media="…" brings up the slide with the same data-media.
-     Growth's rows have no description: they are buttons (li.has-media) that
-     only pick the slide.
+     with data-media="…" brings up the slide with the same data-media
+     (Experience and Growth). Rows without a description can instead be
+     buttons (li.has-media) that only pick the slide.
    - Launch (data-tier-random="12") shows random images from the
      developments' galleries (window.GALERIAS, galeria.js), a new mix on every
      visit; the slides in the HTML are only the fallback without JS.
+   - Experience and Growth on phones (data-media-in-slot): the media opens
+     inside the service row that shows it, not above the card.
    - "Pedir proposta …" preselects the pack in the contact form. */
 (function () {
   var DELAY = 5000;
+  var WAIT = 8000; // longest a slide waits for the next image before moving on anyway
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function shuffle(a) {
@@ -75,7 +80,7 @@
 
   document.querySelectorAll('[data-tier-slider]').forEach(function (slider) {
     var slides = slider.querySelectorAll('.tier-slides > figure');
-    var i = 0, timer = null, visible = false, held = false;
+    var i = 0, timer = null, token = 0, visible = false, held = false;
     // data-tier-manual: nothing moves on its own, the service rows choose
     var manual = slider.hasAttribute('data-tier-manual');
     if (!slides.length || (slides.length < 2 && !slides[0].querySelector('video'))) return;
@@ -118,19 +123,45 @@
       v = video(i);
       load(i);
       if (v) { try { v.currentTime = 0; } catch (e) {} }
-      if (!manual) load(i + 1); // manual: a slide only loads when chosen
+      // manual: a slide only loads when chosen; otherwise the next two are
+      // fetched ahead, so a slow image has ~10 s instead of 5 to arrive
+      if (!manual) { load(i + 1); load(i + 2); }
+    }
+    // cb once every image of slide n is downloaded and decoded (or failed),
+    // at most WAIT ms: the crossfade never reveals an empty or half-drawn image
+    function ready(n, cb) {
+      var imgs = slides[(n + slides.length) % slides.length].querySelectorAll('img');
+      var left = imgs.length + 1, done = false;
+      function one() { if (--left === 0 && !done) { done = true; clearTimeout(cap); cb(); } }
+      var cap = setTimeout(function () { if (!done) { done = true; cb(); } }, WAIT);
+      imgs.forEach(function (img) {
+        function decoded() { if (img.decode) img.decode().then(one, one); else one(); }
+        if (img.complete && img.naturalWidth) decoded();
+        else if (img.complete && img.getAttribute('src')) one(); // broken: don't wait
+        else {
+          img.addEventListener('load', decoded, { once: true });
+          img.addEventListener('error', one, { once: true });
+        }
+      });
+      one();
     }
     // a video plays to the end and then hands over (or starts again while
     // the mouse is over it); images stay DELAY each
+    // DELAY on each image, then on to the next as soon as it is ready
     function run() {
-      clearInterval(timer); timer = null;
+      clearTimeout(timer); timer = null; token++;
       var v = video(i);
       if (v) {
         if (!still && visible) { load(i); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         else v.pause();
         return;
       }
-      if (!manual && !still && visible && !held) timer = setInterval(function () { go(i + 1); }, DELAY);
+      if (manual || still || !visible || held) return;
+      var t = token;
+      timer = setTimeout(function () {
+        load(i + 1);
+        ready(i + 1, function () { if (t === token) { go(i + 1); run(); } });
+      }, DELAY);
     }
     function hold(on) { held = on; run(); }
 
@@ -159,12 +190,12 @@
     // only rotate while on screen; fetch the next image once it is close
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { load(i); if (!manual) load(i + 1); }
+        if (entries[0].isIntersecting) { load(i); if (!manual) { load(i + 1); load(i + 2); } }
       }, { rootMargin: '400px 0px' }).observe(slider);
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting; run();
       }, { threshold: 0.3 }).observe(slider);
-    } else { load(i); if (!manual) load(i + 1); visible = true; run(); }
+    } else { load(i); if (!manual) { load(i + 1); load(i + 2); } visible = true; run(); }
 
     // pause while the mouse is over the images (not the card: reading it
     // shouldn't stop them). Mouse only: a tap would otherwise "enter" and
@@ -225,9 +256,63 @@
     anim.oncancel = function () { if (d._anim === anim) d._anim = null; d.style.overflow = ''; };
   }
 
+  // Experience and Growth on phones (data-media-in-slot): the images and
+  // videos open inside the service row that shows them, below its text and
+  // above the next row, rather than above the card, where a visitor who
+  // opened a lower row wouldn't scroll back up to see them. Follows the
+  // width as it changes (a resized window, a turned tablet).
+  var small = window.matchMedia ? matchMedia('(max-width: 799px)') : null;
+  function isSmall() { return !!(small && small.matches); }
+
+  // moving the media out of a row above the one tapped would pull that row
+  // up under the finger: scroll by the same amount so it stays put
+  function keepPlace(el, change) {
+    var top = el.getBoundingClientRect().top;
+    change();
+    var dy = el.getBoundingClientRect().top - top;
+    if (dy) window.scrollBy({ top: dy, behavior: 'instant' }); // the page has smooth scrolling
+  }
+  function above(a, b) { return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); }
+
+  // where the media goes on phones: Growth's chosen row; in Experience the
+  // open row, or else (hidden, closed) the first row with media
+  var slotTiers = [];
+  document.querySelectorAll('.tier[data-media-in-slot]').forEach(function (tier) {
+    var media = tier.querySelector('.tier-media'), list = tier.querySelector('.tier-services');
+    if (media && list) slotTiers.push({ tier: tier, media: media, list: list, home: media.parentElement, next: media.nextSibling });
+  });
+  function slotOf(tier) {
+    for (var k = 0; k < slotTiers.length; k++) if (slotTiers[k].tier === tier) return slotTiers[k];
+    return null;
+  }
+  function slotFor(t) {
+    return t.list.querySelector('li.has-media.is-active')
+      || t.list.querySelector('li[data-media].is-open > details')
+      || t.list.querySelector('li[data-media] > details')
+      || t.list.querySelector('li.has-media');
+  }
+  function placeAll() {
+    slotTiers.forEach(function (t) {
+      if (isSmall()) {
+        var to = slotFor(t);
+        if (to && t.media.parentElement !== to) to.appendChild(t.media);
+      } else {
+        if (t.media.parentElement !== t.home) t.home.insertBefore(t.media, t.next);
+        // Growth closed on a phone, then widened: the row of what shows is chosen again
+        var rows = Array.prototype.slice.call(t.list.querySelectorAll('li.has-media'));
+        if (rows.length && !t.list.querySelector('li.has-media.is-active')) {
+          var cur = t.media.querySelector('.tier-slides > figure.active');
+          var key = cur && cur.getAttribute('data-media');
+          setActive(rows, rows.filter(function (o) { return o.getAttribute('data-media') === key; })[0] || null);
+        }
+      }
+    });
+  }
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
     var tier = list.closest('.tier');
     var slider = tier && tier.querySelector('[data-tier-slider]');
+    var slot = slotOf(tier);
     var items = Array.prototype.slice.call(list.querySelectorAll('details'));
     items.forEach(function (d) {
       d._open = d.open;
@@ -235,8 +320,15 @@
       d.querySelector('summary').addEventListener('click', function (e) {
         e.preventDefault(); // the native toggle has no motion
         var open = !d._open;
-        if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
         var key = d.parentElement.getAttribute('data-media');
+        if (open && slot && key && isSmall()) {
+          // rows above close at once (and the page keeps its place); rows
+          // below still close smoothly
+          keepPlace(d, function () {
+            items.forEach(function (o) { if (o !== d) setOpen(o, false, !above(o, d)); });
+            d.appendChild(slot.media);
+          });
+        } else if (open) items.forEach(function (o) { if (o !== d) setOpen(o, false, true); });
         if (open && key && slider && slider._show) slider._show(key);
         setOpen(d, open, true);
       });
@@ -244,22 +336,59 @@
   });
 
   // Growth: rows without a description (li.has-media > button) pick what
-  // shows beside them; the chosen one stays highlighted
+  // shows beside them; the chosen one stays open. On phones the media opens
+  // below the row, and the row opens and closes like Experience's (one at a
+  // time; tapping the open one closes it).
+  function setActive(rows, li) {
+    rows.forEach(function (o) {
+      o.classList.toggle('is-active', o === li);
+      o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
+    });
+  }
+  // slide an element's height from what it was before change() to after
+  function slide(el, from) {
+    var to = el.offsetHeight;
+    if (still || !el.animate || from === to) return;
+    el.style.overflow = 'hidden';
+    var a = el.animate({ height: [from + 'px', to + 'px'] },
+      { duration: to > from ? 420 : 320, easing: EASE });
+    a.onfinish = a.oncancel = function () { el.style.overflow = ''; };
+  }
+
   document.querySelectorAll('.tier-services').forEach(function (list) {
     var rows = Array.prototype.slice.call(list.querySelectorAll('li.has-media'));
     if (!rows.length) return;
     var tier = list.closest('.tier');
     var slider = tier && tier.querySelector('[data-tier-slider]');
+    var slot = slotOf(tier);
     rows.forEach(function (li) {
-      li.querySelector('button').addEventListener('click', function () {
-        rows.forEach(function (o) {
-          o.classList.toggle('is-active', o === li);
-          o.querySelector('button').setAttribute('aria-pressed', o === li ? 'true' : 'false');
-        });
+      li.querySelector('button').addEventListener('click', function (e) {
+        // main.js has a document-wide handler for "li button" that slides
+        // down and scrolls to the div after the button: here, the media
+        e.stopPropagation();
+        if (!slot || !isSmall()) {
+          setActive(rows, li);
+          if (slider && slider._show) slider._show(li.getAttribute('data-media'));
+          return;
+        }
+        var prev = list.querySelector('li.has-media.is-active');
+        var h = li.offsetHeight, hp = prev && prev.offsetHeight;
+        if (prev === li) { setActive(rows, null); slide(li, h); return; } // close
         if (slider && slider._show) slider._show(li.getAttribute('data-media'));
+        // a row above closes at once and the page keeps its place; a row
+        // below closes smoothly
+        keepPlace(li, function () { setActive(rows, li); li.appendChild(slot.media); });
+        slide(li, h);
+        if (prev && !above(prev, li)) slide(prev, hp);
       });
     });
   });
+
+  placeAll();
+  if (small) {
+    if (small.addEventListener) small.addEventListener('change', placeAll);
+    else if (small.addListener) small.addListener(placeAll);
+  }
 
   // Growth's stage sizes its content from the slot (--cw/--ch, landing.css)
   document.querySelectorAll('.growth-media').forEach(function (box) {
