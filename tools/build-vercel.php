@@ -15,6 +15,7 @@ function render(string $script, array $get, string $dest): void
         escapeshellarg("$root/imobiliario"),
         escapeshellarg(
             '$_GET = ' . var_export($get, true) . ';'
+            . 'define("VERCEL", true);' // sem Meta Pixel/PostHog nas pré-visualizações
             . 'define("WAS_SENT", "' . md5('vercel') . '");' // fixo: builds iguais não mudam o HTML
             . '$_SERVER["SCRIPT_NAME"] = "/imobiliario/' . $script . '";'
             . 'require "' . $script . '";'
